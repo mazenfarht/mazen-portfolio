@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
+import AnalyticsProvider from "./components/analytics/AnalyticsProvider";
 
 // Change this one line if you move to a custom domain
 const SITE_URL = "https://mazen-studio.vercel.app";
@@ -181,7 +182,9 @@ export default function RootLayout({
         />
       </head>
 
-      <body className="dark">{children}</body>
+      <body className="dark">
+        <AnalyticsProvider>{children}</AnalyticsProvider>
+      </body>
 
       {/* Google Analytics 4 */}
       <GoogleAnalytics gaId="G-2J61KEK21M" />
