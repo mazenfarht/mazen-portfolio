@@ -1,80 +1,70 @@
-const WA_LINK =
-  "https://wa.me/201142330408?text=Hello%20Mazen%2C%20I%27d%20like%20a%20similar%20structure%20for%20my%20company.%20My%20website%3A%20";
+"use client";
+
+import { useT } from "../i18n/LanguageProvider";
 
 const sites = [
   {
     name: "AAFCE",
-    note: "Construction & MEP contractor",
+    key: "aafce",
     img: "/AAFCE.png",
     href: "https://aafce.alfarajgroupsa.com/",
   },
   {
     name: "Eastern Petra",
-    note: "Company website",
+    key: "petra",
     img: "/Est.png",
     href: "https://easternpetra.host/",
   },
   {
     name: "Al Faraj Group",
-    note: "Group corporate website",
+    key: "group",
     img: "/ALFARAJ.png",
     href: "https://alfarajgroupsa.com/",
   },
-];
+] as const;
 
 export default function CaseStudy() {
+  const t = useT();
+  const cs = t.caseStudy;
+  const waLink = `https://wa.me/201142330408?text=${encodeURIComponent(
+    cs.waStructure
+  )}`;
+
   return (
     <section className="section case-study" id="case-study">
       <div className="container">
-        <div className="section-label reveal">Case Study</div>
+        <div className="section-label reveal">{cs.label}</div>
         <h2 className="section-title reveal">
-          Al Faraj Group
+          {cs.title1}
           <br />
-          <span className="accent">3 Websites for a Saudi Group.</span>
+          <span className="accent">{cs.title2}</span>
         </h2>
-        <p className="section-sub reveal">
-          Contracting · MEP · Industrial — Saudi Arabia
-        </p>
+        <p className="section-sub reveal">{cs.sub}</p>
 
         <div className="cs-grid">
           <div className="cs-block reveal">
-            <div className="cs-label">The Challenge</div>
+            <div className="cs-label">{cs.challengeLabel}</div>
             {/* TODO: replace with the real starting problem in your own words */}
-            <p>
-              A Saudi group operating across contracting, engineering,
-              manufacturing and MEP needed each of its companies to have a
-              clear, professional digital presence that explains its services
-              and capabilities quickly.
-            </p>
+            <p>{cs.challenge}</p>
           </div>
 
           <div className="cs-block reveal">
-            <div className="cs-label">What I Did</div>
-            <p>
-              I handled each website end to end: understanding the business,
-              organizing services and content, UI/UX design, development,
-              responsive implementation, performance, SEO basics and deployment.
-            </p>
+            <div className="cs-label">{cs.didLabel}</div>
+            <p>{cs.did}</p>
           </div>
 
           <div className="cs-block reveal">
-            <div className="cs-label">Key Improvements</div>
+            <div className="cs-label">{cs.improvementsLabel}</div>
             <ul className="cs-list">
-              <li>Services and sectors organized in a clear structure</li>
-              <li>Stronger presentation of services and projects</li>
-              <li>Responsive, mobile-friendly experience</li>
-              <li>Performance optimization and faster loading</li>
-              <li>SEO basics</li>
+              {cs.improvements.map((item, i) => (
+                <li key={i}>{item}</li>
+              ))}
             </ul>
           </div>
 
           <div className="cs-block reveal">
-            <div className="cs-label">Result</div>
-            <p>
-              Delivered three websites for the group — Al Faraj Group, AAFCE and
-              Eastern Petra. A fourth website (Performance Oasis) is currently
-              in progress.
-            </p>
+            <div className="cs-label">{cs.resultLabel}</div>
+            <p>{cs.result}</p>
           </div>
         </div>
 
@@ -90,25 +80,22 @@ export default function CaseStudy() {
               <img src={s.img} alt={s.name} loading="lazy" />
               <div className="cs-site-info">
                 <strong>{s.name}</strong>
-                <span>{s.note}</span>
-                <span className="cs-link">Live Site →</span>
+                <span>{cs.sites[s.key]}</span>
+                <span className="cs-link">{cs.liveSite}</span>
               </div>
             </a>
           ))}
         </div>
 
         <div className="cs-cta reveal">
-          <p>
-            Have a company with many services or projects? Send me your website
-            and I&apos;ll tell you how I would structure it.
-          </p>
+          <p>{cs.ctaText}</p>
           <a
-            href={WA_LINK}
+            href={waLink}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary btn-lg"
           >
-            Get a Similar Structure →
+            {cs.ctaButton}
           </a>
         </div>
       </div>

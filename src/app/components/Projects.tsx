@@ -2,6 +2,27 @@
 
 import { useState, useRef, useEffect } from "react";
 import ProjectCard from "./ProjectCard";
+import { useLang, useT } from "../i18n/LanguageProvider";
+
+/** Translated button label used inside the project data below. */
+function Lbl({
+  k,
+}: {
+  k: "liveSite" | "liveDemo" | "github" | "githubArrow" | "demoSoon";
+}) {
+  const t = useT();
+  return <>{t.projects[k]}</>;
+}
+
+const FILTER_KEYS = [
+  "all",
+  "saudi",
+  "egypt",
+  "ecommerce",
+  "website",
+  "dashboard",
+  "landing",
+] as const;
 
 const PROJECTS_PER_LOAD = 6;
 
@@ -38,7 +59,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "AAFCE.png",
@@ -80,7 +101,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-primary btn-sm"
         >
-          Live Demo →
+          <Lbl k="liveDemo" />
         </a>
         <a
           href="https://github.com/mazenfarht/MERIDIAN-Architectural-Real-Estate"
@@ -88,7 +109,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          GitHub
+          <Lbl k="github" />
         </a>
       </>
     ),
@@ -131,7 +152,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          GitHub →
+          <Lbl k="githubArrow" />
         </a>
         <span className="deployment-badge">🚧 Deployment in Progress</span>
       </>
@@ -174,7 +195,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "Paper.png",
@@ -216,7 +237,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-primary btn-sm"
         >
-          Live Demo →
+          <Lbl k="liveDemo" />
         </a>
         <a
           href="https://github.com/mazenfarht/nexcart-ecommerce"
@@ -224,7 +245,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          GitHub
+          <Lbl k="github" />
         </a>
       </>
     ),
@@ -266,7 +287,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "Print2Pack.png",
@@ -307,7 +328,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "Morocco Stitch.png",
@@ -348,7 +369,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "ALFARAJ.png",
@@ -390,7 +411,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-primary btn-sm"
         >
-          Live Demo →
+          <Lbl k="liveDemo" />
         </a>
         <a
           href="https://github.com/mazenfarht/Lampa-E-commerce"
@@ -398,7 +419,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          GitHub
+          <Lbl k="github" />
         </a>
       </>
     ),
@@ -440,7 +461,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "Afro.png",
@@ -481,7 +502,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "NeuroTech.png",
@@ -522,7 +543,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "swiss.png",
@@ -558,7 +579,9 @@ const allProjects = [
     techLine: "HTML5 · CSS3 · JavaScript · Responsive",
     links: (
       <>
-        <span className="deployment-badge">🚧 Demo link coming soon</span>
+        <span className="deployment-badge">
+          <Lbl k="demoSoon" />
+        </span>
       </>
     ),
     imageSrc: "cafe.png",
@@ -600,7 +623,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-primary btn-sm"
         >
-          Live Demo →
+          <Lbl k="liveDemo" />
         </a>
         <a
           href="https://github.com/mazenfarht/DENTAL-Clinic.git"
@@ -608,7 +631,7 @@ const allProjects = [
           rel="noopener noreferrer"
           className="btn btn-outline btn-sm"
         >
-          GitHub
+          <Lbl k="github" />
         </a>
       </>
     ),
@@ -650,7 +673,7 @@ const allProjects = [
         rel="noopener noreferrer"
         className="btn btn-primary btn-sm"
       >
-        Live Site →
+        <Lbl k="liveSite" />
       </a>
     ),
     imageSrc: "Est.png",
@@ -681,6 +704,7 @@ const ORDER = [
 const orderedProjects = ORDER.map((n) => allProjects.find((p) => p.num === n)!);
 
 export default function Projects() {
+  const { t } = useLang();
   const [currentFilter, setCurrentFilter] = useState("all");
   const [visibleCount, setVisibleCount] = useState(PROJECTS_PER_LOAD);
 
@@ -716,30 +740,21 @@ export default function Projects() {
     }
   };
 
-  const filters = [
-    { key: "all", label: "All" },
-    { key: "saudi", label: "🇸🇦 Saudi Arabia" },
-    { key: "egypt", label: "🇪🇬 Egypt" },
-    { key: "ecommerce", label: "E-Commerce" },
-    { key: "website", label: "Websites" },
-    { key: "dashboard", label: "Dashboards" },
-    { key: "landing", label: "Landing Pages" },
-  ];
+  const filters = FILTER_KEYS.map((key) => ({
+    key,
+    label: t.projects.filters[key],
+  }));
 
   return (
     <section className="section projects" id="projects">
       <div className="container">
-        <div className="section-label reveal">02 — Projects</div>
+        <div className="section-label reveal">{t.projects.label}</div>
         <h2 className="section-title reveal">
-          Selected
+          {t.projects.title1}
           <br />
-          <span className="accent">Work.</span>
+          <span className="accent">{t.projects.title2}</span>
         </h2>
-        <p className="section-sub reveal">
-          Client websites first — Saudi corporate and industrial work,
-          exhibitions and ongoing client projects — followed by personal
-          projects and demos
-        </p>
+        <p className="section-sub reveal">{t.projects.sub}</p>
 
         <div className="project-filters reveal">
           {filters.map((f) => (
@@ -757,14 +772,34 @@ export default function Projects() {
         </div>
 
         <div className="projects-featured" id="projectsGrid">
-          {visibleProjects.map((project, i) => (
-            <ProjectCard
-              key={project.num}
-              {...project}
-              num={String(i + 1).padStart(2, "0")}
-              reverse={i % 2 === 1}
-            />
-          ))}
+          {visibleProjects.map((project, i) => {
+            // Arabic text for this project (falls back to the English fields)
+            const tr = t.projectsText[project.num];
+            return (
+              <ProjectCard
+                key={project.num}
+                {...project}
+                countryBadge={tr?.countryBadge ?? project.countryBadge}
+                typeBadge={tr?.typeBadge ?? project.typeBadge}
+                roleBadge={tr?.roleBadge ?? project.roleBadge}
+                title={
+                  tr?.title ? (
+                    <>
+                      {tr.title[0]}
+                      <br />
+                      {tr.title[1]}
+                    </>
+                  ) : (
+                    project.title
+                  )
+                }
+                desc={tr?.desc ?? project.desc}
+                features={tr?.features ?? project.features}
+                num={String(i + 1).padStart(2, "0")}
+                reverse={i % 2 === 1}
+              />
+            );
+          })}
         </div>
 
         {remaining > 0 && (
@@ -774,10 +809,9 @@ export default function Projects() {
               className="load-more-btn"
               onClick={handleLoadMore}
             >
-              Load More Projects
+              {t.projects.loadMore}
               <span className="load-more-count">
-                View {countToShow} more{" "}
-                {countToShow === 1 ? "project" : "projects"}
+                {t.projects.loadMoreCount(countToShow)}
               </span>
               <span className="load-more-arrow">↓</span>
             </button>
@@ -785,16 +819,13 @@ export default function Projects() {
         )}
 
         <div className="projects-view-all reveal">
-          <p className="pva-note">
-            Want something similar for your company? Send me your website or
-            your services and I'll tell you what I would structure first.
-          </p>
+          <p className="pva-note">{t.projects.viewAllNote}</p>
           <a
             href="#contact"
             className="btn btn-outline"
             onClick={(e) => handleAnchorClick(e, "#contact")}
           >
-            Discuss Your Project →
+            {t.projects.viewAllButton}
           </a>
         </div>
       </div>

@@ -1,6 +1,18 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
+import { useLang } from "../i18n/LanguageProvider";
+import { trackEvent } from "../../lib/analytics";
+
+const LINKS = [
+  { key: "services", href: "#services" },
+  { key: "caseStudy", href: "#case-study" },
+  { key: "projects", href: "#projects" },
+  { key: "about", href: "#about" },
+  { key: "contact", href: "#contact" },
+] as const;
+
 export default function Navbar() {
+  const { t, lang, toggleLang } = useLang();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const navLinksRef = useRef<HTMLUListElement>(null);
@@ -60,95 +72,66 @@ export default function Navbar() {
       closeMenu();
     }
   };
+  const handleToggleLang = () => {
+    trackEvent("language_changed", { language: lang === "ar" ? "en" : "ar" });
+    toggleLang();
+  };
+
   return (
     <nav className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar">
-      {" "}
       <div className="nav-inner">
-        {" "}
         <a
           href="#hero"
           className="nav-logo"
+          dir="ltr"
           onClick={(e) => handleAnchorClick(e, "#hero")}
         >
-          {" "}
           <span className="accent">&lt;</span> MMS{" "}
-          <span className="accent">/&gt;</span>{" "}
-        </a>{" "}
+          <span className="accent">/&gt;</span>
+        </a>
         <ul
           className={`nav-links${menuOpen ? " open" : ""}`}
           id="navLinks"
           ref={navLinksRef}
         >
-          {" "}
-          <li>
-            {" "}
-            <a
-              href="#services"
-              onClick={(e) => handleAnchorClick(e, "#services")}
-            >
-              {" "}
-              Services{" "}
-            </a>{" "}
-          </li>{" "}
-          <li>
-            {" "}
-            <a
-              href="#case-study"
-              onClick={(e) => handleAnchorClick(e, "#case-study")}
-            >
-              {" "}
-              Case Study{" "}
-            </a>{" "}
-          </li>{" "}
-          <li>
-            {" "}
-            <a
-              href="#projects"
-              onClick={(e) => handleAnchorClick(e, "#projects")}
-            >
-              {" "}
-              Projects{" "}
-            </a>{" "}
-          </li>{" "}
-          <li>
-            {" "}
-            <a href="#about" onClick={(e) => handleAnchorClick(e, "#about")}>
-              {" "}
-              About{" "}
-            </a>{" "}
-          </li>{" "}
-          <li>
-            {" "}
-            <a
-              href="#contact"
-              onClick={(e) => handleAnchorClick(e, "#contact")}
-            >
-              {" "}
-              Contact{" "}
-            </a>{" "}
-          </li>{" "}
-        </ul>{" "}
+          {LINKS.map((link) => (
+            <li key={link.href}>
+              <a
+                href={link.href}
+                onClick={(e) => handleAnchorClick(e, link.href)}
+              >
+                {t.nav[link.key]}
+              </a>
+            </li>
+          ))}
+        </ul>
         <div className="nav-right">
-          {" "}
+          <button
+            type="button"
+            className="lang-toggle"
+            onClick={handleToggleLang}
+            aria-label={t.nav.switchAria}
+            lang={lang === "ar" ? "en" : "ar"}
+          >
+            {t.nav.switchLabel}
+          </button>
           <a
             href="#contact"
             className="btn btn-primary btn-sm nav-cta-desktop"
             onClick={(e) => handleAnchorClick(e, "#contact")}
           >
-            {" "}
-            Start a Project →{" "}
-          </a>{" "}
+            {t.nav.cta}
+          </a>
           <button
             className={`hamburger${menuOpen ? " active" : ""}`}
             id="hamburger"
-            aria-label="Menu"
+            aria-label={t.nav.menu}
             onClick={() => setMenuOpen((prev) => !prev)}
           >
-            {" "}
-            <span></span> <span></span> <span></span>{" "}
-          </button>{" "}
-        </div>{" "}
-      </div>{" "}
+            <span></span> <span></span> <span></span>
+          </button>
+        </div>
+      </div>
     </nav>
   );
 }

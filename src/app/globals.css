@@ -1885,3 +1885,247 @@ body:has(button:hover) .cursor-follower {
   .cs-grid, .cs-sites { grid-template-columns: 1fr; }
   .cs-cta { flex-direction: column; align-items: flex-start; }
 }
+
+/* ============================================================
+   Language toggle (navbar)
+   ============================================================ */
+.lang-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 36px;
+  padding: 0 14px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text-2);
+  font-family: "Cairo", var(--font-body), sans-serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: color var(--transition), border-color var(--transition);
+}
+.lang-toggle:hover {
+  color: var(--accent);
+  border-color: var(--border-hover);
+}
+
+/* ============================================================
+   Testimonials / Client feedback
+   ============================================================ */
+.testimonials {
+  background: var(--bg);
+  border-top: 1px solid var(--border);
+}
+.testimonials-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+  margin-top: 48px;
+}
+.testimonial-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  margin: 0;
+  padding: 28px;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  transition: border-color var(--transition), transform var(--transition);
+}
+.testimonial-card:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-4px);
+}
+.testimonial-mark {
+  font-family: Georgia, serif;
+  font-size: 3.5rem;
+  line-height: 0.6;
+  height: 24px;
+  color: var(--accent);
+  opacity: 0.5;
+}
+.testimonial-quote {
+  margin: 0;
+  flex: 1;
+  color: var(--text);
+  font-size: 0.97rem;
+  line-height: 1.8;
+}
+.testimonial-author {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+}
+.testimonial-avatar {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--accent-dim);
+  border: 1px solid var(--border-hover);
+  color: var(--accent);
+  font-weight: 700;
+  font-size: 0.9rem;
+  text-transform: uppercase;
+}
+.testimonial-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+.testimonial-meta strong {
+  font-size: 0.95rem;
+}
+.testimonial-meta span {
+  color: var(--text-2);
+  font-size: 0.82rem;
+}
+.testimonial-link {
+  align-self: flex-start;
+  color: var(--accent);
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+.testimonial-link:hover {
+  text-decoration: underline;
+}
+/* shown only in `npm run dev` while no real reviews exist */
+.testimonial-sample {
+  align-self: flex-start;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: rgba(240, 160, 74, 0.12);
+  border: 1px solid rgba(240, 160, 74, 0.3);
+  color: #f0a04a;
+  font-size: 0.72rem;
+  font-weight: 600;
+}
+
+/* ============================================================
+   Arabic  –  html[lang="ar"]  (font + typography)
+   ============================================================ */
+html[lang="ar"] {
+  --font-body: "Cairo", "Outfit", system-ui, sans-serif;
+  /* the "mono" labels carry Arabic text here, and Space Mono has no Arabic glyphs */
+  --font-mono: "Cairo", "Space Mono", monospace;
+}
+/* …but real code and Latin tech strings stay monospaced */
+html[lang="ar"] .nav-logo,
+html[lang="ar"] .footer-logo,
+html[lang="ar"] .code-filename,
+html[lang="ar"] .code-body code,
+html[lang="ar"] .about-tech-line,
+html[lang="ar"] .project-tech-line {
+  font-family: "Space Mono", monospace;
+}
+html[lang="ar"] .deployment-badge {
+  font-family: var(--font-body);
+}
+/* letter-spacing breaks the joining of Arabic letters */
+html[lang="ar"] *,
+html[lang="ar"] *::before,
+html[lang="ar"] *::after {
+  letter-spacing: 0 !important;
+  text-transform: none !important;
+}
+/* Arabic glyphs are taller – give headings room so nothing is clipped */
+html[lang="ar"] .hero-name {
+  line-height: 1.3;
+}
+html[lang="ar"] .section-title,
+html[lang="ar"] .final-cta-heading,
+html[lang="ar"] .project-title {
+  line-height: 1.4;
+}
+html[lang="ar"] .faq-item.open .faq-answer {
+  max-height: 640px;
+}
+
+/* ============================================================
+   RTL  –  html[dir="rtl"]  (mirror everything that was left/right)
+   ============================================================ */
+html[dir="rtl"] .nav-links a::after {
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .service-card::after,
+html[dir="rtl"] .why-card::before {
+  transform-origin: right;
+}
+html[dir="rtl"] .process-steps::before {
+  left: auto;
+  right: 40px;
+}
+html[dir="rtl"] .faq-question {
+  text-align: right;
+}
+html[dir="rtl"] .cs-list li {
+  padding-left: 0;
+  padding-right: 18px;
+}
+html[dir="rtl"] .cs-list li::before {
+  content: "←";
+  left: auto;
+  right: 0;
+}
+html[dir="rtl"] .btn:hover .btn-arrow {
+  transform: translateX(-4px);
+}
+html[dir="rtl"] .code-filename {
+  margin-left: 0;
+  margin-right: 8px;
+}
+/* project cards: the .reverse trick used direction:rtl – swap it for RTL pages */
+html[dir="rtl"] .project-card-inner {
+  direction: rtl;
+}
+html[dir="rtl"] .project-card-inner.reverse {
+  direction: ltr;
+}
+html[dir="rtl"] .project-card-inner > * {
+  direction: rtl;
+}
+/* Latin-only blocks keep their natural left-to-right flow */
+html[dir="rtl"] .code-card,
+html[dir="rtl"] .code-body {
+  direction: ltr;
+  text-align: left;
+}
+html[dir="rtl"] .about-tech-line,
+html[dir="rtl"] .project-tech-line {
+  direction: ltr;
+  text-align: right;
+}
+html[dir="rtl"] .trust-num {
+  direction: ltr;
+}
+/* email / phone are typed left-to-right but should still line up with the form */
+html[dir="rtl"] .form-group input[type="email"],
+html[dir="rtl"] .form-group input[type="tel"] {
+  text-align: right;
+}
+html[dir="rtl"] .form-group select {
+  background-position: left 12px center;
+  padding-left: 40px;
+}
+html[dir="rtl"] .wa-float {
+  right: auto;
+  left: 28px;
+}
+@media (max-width: 768px) {
+  html[dir="rtl"] .wa-float {
+    right: auto;
+    left: 16px;
+  }
+}

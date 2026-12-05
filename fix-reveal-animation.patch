@@ -1,0 +1,119 @@
+diff --git a/src/app/components/CaseStudy.tsx b/src/app/components/CaseStudy.tsx
+index 256ee36..4942794 100644
+--- a/src/app/components/CaseStudy.tsx
++++ b/src/app/components/CaseStudy.tsx
+@@ -56,8 +56,8 @@ export default function CaseStudy() {
+           <div className="cs-block reveal">
+             <div className="cs-label">{cs.improvementsLabel}</div>
+             <ul className="cs-list">
+-              {cs.improvements.map((item) => (
+-                <li key={item}>{item}</li>
++              {cs.improvements.map((item, i) => (
++                <li key={i}>{item}</li>
+               ))}
+             </ul>
+           </div>
+diff --git a/src/app/components/Hero.tsx b/src/app/components/Hero.tsx
+index 34a85d3..8c2bbcd 100644
+--- a/src/app/components/Hero.tsx
++++ b/src/app/components/Hero.tsx
+@@ -170,8 +170,8 @@ export default function Hero() {
+         </div>
+ 
+         <div className="hero-badges reveal">
+-          {t.hero.badges.map((badge) => (
+-            <span className="hero-badge" key={badge}>
++          {t.hero.badges.map((badge, i) => (
++            <span className="hero-badge" key={i}>
+               {badge}
+             </span>
+           ))}
+diff --git a/src/app/components/ProcessSection.tsx b/src/app/components/ProcessSection.tsx
+index 5f30f06..29dc51e 100644
+--- a/src/app/components/ProcessSection.tsx
++++ b/src/app/components/ProcessSection.tsx
+@@ -17,7 +17,7 @@ export default function ProcessSection() {
+         <p className="section-sub reveal">{t.process.sub}</p>
+         <div className="process-steps">
+           {t.process.steps.map((step, i) => (
+-            <div className="process-step reveal" key={step.title}>
++            <div className="process-step reveal" key={i}>
+               <div className="process-step-num">
+                 {String(i + 1).padStart(2, "0")}
+               </div>
+diff --git a/src/app/components/RevealObserver.tsx b/src/app/components/RevealObserver.tsx
+index ae9b8ec..b039c65 100644
+--- a/src/app/components/RevealObserver.tsx
++++ b/src/app/components/RevealObserver.tsx
+@@ -4,7 +4,6 @@ import { useEffect } from "react";
+ 
+ export default function RevealObserver() {
+   useEffect(() => {
+-    const revealEls = document.querySelectorAll(".reveal");
+     const revealObs = new IntersectionObserver(
+       (entries) => {
+         entries.forEach((entry) => {
+@@ -22,8 +21,31 @@ export default function RevealObserver() {
+       },
+       { threshold: 0.12, rootMargin: "0px 0px -40px 0px" }
+     );
+-    revealEls.forEach((el) => revealObs.observe(el));
+-    return () => revealObs.disconnect();
++
++    const watch = (el: Element) => {
++      if (el.matches(".reveal:not(.visible)")) revealObs.observe(el);
++      el.querySelectorAll(".reveal:not(.visible)").forEach((n) =>
++        revealObs.observe(n)
++      );
++    };
++
++    watch(document.body);
++
++    // Elements React creates later (language switch, project filters, "load more")
++    // would otherwise stay invisible, because they were never observed.
++    const mutationObs = new MutationObserver((mutations) => {
++      for (const m of mutations) {
++        m.addedNodes.forEach((node) => {
++          if (node instanceof Element) watch(node);
++        });
++      }
++    });
++    mutationObs.observe(document.body, { childList: true, subtree: true });
++
++    return () => {
++      revealObs.disconnect();
++      mutationObs.disconnect();
++    };
+   }, []);
+ 
+   return null;
+diff --git a/src/app/components/Services.tsx b/src/app/components/Services.tsx
+index ae73067..864ed48 100644
+--- a/src/app/components/Services.tsx
++++ b/src/app/components/Services.tsx
+@@ -15,8 +15,8 @@ export default function Services() {
+         </h2>
+         <p className="section-sub reveal">{t.services.sub}</p>
+         <div className="services-grid">
+-          {t.services.items.map((item) => (
+-            <div className="service-card reveal" key={item.title}>
++          {t.services.items.map((item, i) => (
++            <div className="service-card reveal" key={i}>
+               <div className="service-icon">{item.icon}</div>
+               <h3>{item.title}</h3>
+               <p>{item.desc}</p>
+diff --git a/src/app/components/WhySection.tsx b/src/app/components/WhySection.tsx
+index 0f9a6aa..4cb6be5 100644
+--- a/src/app/components/WhySection.tsx
++++ b/src/app/components/WhySection.tsx
+@@ -15,8 +15,8 @@ export default function WhySection() {
+           <span className="accent">{t.why.title2}</span>
+         </h2>
+         <div className="why-grid">
+-          {t.why.items.map((item) => (
+-            <div className="why-card reveal" key={item.title}>
++          {t.why.items.map((item, i) => (
++            <div className="why-card reveal" key={i}>
+               <div className="why-icon">{item.icon}</div>
+               <h3>{item.title}</h3>
+               <p>{item.desc}</p>

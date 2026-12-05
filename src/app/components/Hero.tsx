@@ -2,15 +2,11 @@
 
 import { useEffect, useRef } from "react";
 import { FaWhatsapp } from "react-icons/fa";
-const phrases = [
-  "Business Websites",
-  "Corporate & Industrial Websites",
-  "Website Redesign",
-  "WordPress Websites",
-  "Next.js Websites",
-];
+import { useT } from "../i18n/LanguageProvider";
 
 export default function Hero() {
+  const t = useT();
+  const phrases = t.hero.phrases;
   const typedRef = useRef<HTMLSpanElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
@@ -20,6 +16,8 @@ export default function Hero() {
     let charIndex = 0;
     let isDeleting = false;
     let timer: ReturnType<typeof setTimeout>;
+
+    if (typedRef.current) typedRef.current.textContent = "";
 
     function type() {
       const el = typedRef.current;
@@ -55,7 +53,7 @@ export default function Hero() {
     return () => {
       clearTimeout(timer);
     };
-  }, []);
+  }, [phrases]);
 
   // Matrix Background Effect
   useEffect(() => {
@@ -118,14 +116,15 @@ export default function Hero() {
       <div className="hero-content">
         <div className="hero-tag reveal">
           <span className="dot"></span>
-          Available for New Projects
+          {t.hero.tag}
         </div>
 
         <h1 className="hero-name reveal">
-          <span className="line1">Mazen</span>
+          <span className="line1">{t.hero.name1}</span>
 
           <span className="line2">
-            Mostafa<span className="accent">.</span>
+            {t.hero.name2}
+            <span className="accent">.</span>
           </span>
         </h1>
 
@@ -138,24 +137,25 @@ export default function Hero() {
         </div>
 
         <p className="hero-desc reveal">
-          I build websites that make businesses{" "}
-          <strong>easier to understand, trust, and engage with online</strong>.
-          Corporate, industrial and contracting websites for companies in Saudi
-          Arabia and Egypt — clear, fast, and aligned with your business.
+          {t.hero.descBefore}
+          <strong>{t.hero.descStrong}</strong>
+          {t.hero.descAfter}
         </p>
 
         <div className="hero-ctas reveal">
           <a href="#case-study" className="btn btn-primary btn-lg">
-            See the Al Faraj Case Study <span className="btn-arrow">→</span>
+            {t.hero.ctaCaseStudy} <span className="btn-arrow">{t.common.arrow}</span>
           </a>
 
           <a
-            href="https://wa.me/201142330408?text=Hello%20Mazen%2C%20I%27d%20like%20a%20quick%20review%20of%20my%20company%20website%3A%20"
+            href={`https://wa.me/201142330408?text=${encodeURIComponent(
+              t.hero.waReview
+            )}`}
             target="_blank"
             rel="noopener noreferrer"
             className="btn btn-primary btn-lg"
           >
-            Get a Free Website Review
+            {t.hero.ctaReview}
           </a>
 
           <a
@@ -165,23 +165,21 @@ export default function Hero() {
             className="btn btn-ghost flex items-center gap-2"
           >
             <FaWhatsapp size={20} />
-            WhatsApp
+            {t.hero.whatsapp}
           </a>
         </div>
 
         <div className="hero-badges reveal">
-          <span className="hero-badge">🌍 Egypt &amp; Saudi Arabia</span>
-
-          <span className="hero-badge">🏢 Corporate Websites</span>
-
-          <span className="hero-badge">🏗️ Industrial &amp; Contracting</span>
-
-          <span className="hero-badge">⚡ WordPress &amp; Next.js</span>
+          {t.hero.badges.map((badge, i) => (
+            <span className="hero-badge" key={i}>
+              {badge}
+            </span>
+          ))}
         </div>
       </div>
 
       <div className="hero-scroll">
-        <span>scroll</span>
+        <span>{t.hero.scroll}</span>
         <div className="scroll-line"></div>
       </div>
     </section>

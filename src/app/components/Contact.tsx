@@ -3,6 +3,8 @@
 import { FaWhatsapp } from "react-icons/fa";
 
 import { useEffect, useRef, useState } from "react";
+import { sectionNo } from "../data/testimonials";
+import { useT } from "../i18n/LanguageProvider";
 
 declare global {
   interface Window {
@@ -19,9 +21,11 @@ declare global {
 }
 
 export default function Contact() {
+  const t = useT();
+  const c = t.contact;
   const formRef = useRef<HTMLFormElement>(null);
   const [submitting, setSubmitting] = useState(false);
-  const [errors, setErrors] = useState<Record<string, string>>({});
+  const [errors, setErrors] = useState<Record<string, boolean>>({});
   const [toasts, setToasts] = useState<
     { id: number; message: string; type: "success" | "error" }[]
   >([]);
@@ -47,7 +51,7 @@ export default function Contact() {
   };
 
   const clearError = (field: string) => {
-    setErrors((prev) => ({ ...prev, [field]: "" }));
+    setErrors((prev) => ({ ...prev, [field]: false }));
   };
 
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -66,25 +70,24 @@ export default function Contact() {
       form.querySelector("#projectType") as HTMLSelectElement
     ).value;
 
-    const newErrors: Record<string, string> = {};
+    const newErrors: Record<string, boolean> = {};
     let valid = true;
 
     if (!name || name.length < 2) {
-      newErrors.name = "Please enter your name (at least 2 characters).";
+      newErrors.name = true;
       valid = false;
     }
     const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!email || !emailReg.test(email)) {
-      newErrors.email = "Please enter a valid email address.";
+      newErrors.email = true;
       valid = false;
     }
     if (!projectType) {
-      newErrors.projectType = "Please select a project type.";
+      newErrors.projectType = true;
       valid = false;
     }
     if (!message || message.length < 10) {
-      newErrors.message =
-        "Please describe your project (at least 10 characters).";
+      newErrors.message = true;
       valid = false;
     }
 
@@ -99,14 +102,11 @@ export default function Contact() {
         form,
         "KP5mi6DBn6TsWj0jp"
       );
-      showToast("Message sent! I'll get back to you soon. 🚀", "success");
+      showToast(c.toastOk, "success");
       form.reset();
     } catch (err) {
       console.error("EmailJS error:", err);
-      showToast(
-        "Failed to send message. Please try WhatsApp or email me directly.",
-        "error"
-      );
+      showToast(c.toastFail, "error");
     } finally {
       setSubmitting(false);
     }
@@ -115,31 +115,26 @@ export default function Contact() {
   return (
     <section className="section contact" id="contact">
       <div className="container">
-        <div className="section-label reveal">07 — Contact</div>
+        <div className="section-label reveal">{sectionNo(8)} — {c.label}</div>
         <h2 className="section-title reveal">
-          Send Me Your Website
+          {c.title1}
           <br />
-          <span className="accent">Or Your Services.</span>
+          <span className="accent">{c.title2}</span>
         </h2>
-        <p className="section-sub reveal">
-          I&apos;ll reply with the first three things I would review or structure
-        </p>
+        <p className="section-sub reveal">{c.sub}</p>
         <div className="contact-grid">
           <div className="contact-info reveal">
-            <h3>Get in Touch</h3>
-            <p>
-              Whether you have a project ready to start or just want to
-              understand what&apos;s possible — I&apos;d love to hear about your
-              business and what you need.
-            </p>
+            <h3>{c.infoTitle}</h3>
+            <p>{c.infoText}</p>
             <div className="contact-items">
               <div className="contact-item">
                 <div className="contact-icon">✉️</div>
                 <div>
-                  <div className="contact-label">Email</div>
+                  <div className="contact-label">{c.email}</div>
                   <a
                     href="mailto:mazenmostafa2022@gmail.com"
                     className="contact-value"
+                    dir="ltr"
                   >
                     mazenmostafa2022@gmail.com
                   </a>
@@ -148,13 +143,14 @@ export default function Contact() {
               <div className="contact-item">
                 <div className="contact-icon">💬</div>
                 <div>
-                  <div className="contact-label">WhatsApp</div>
+                  <div className="contact-label">{c.whatsapp}</div>
 
                   <a
                     href="https://wa.me/201142330408"
                     target="_blank"
                     rel="noopener noreferrer"
                     className="contact-value"
+                    dir="ltr"
                   >
                     +20 1142330408
                   </a>
@@ -163,10 +159,8 @@ export default function Contact() {
               <div className="contact-item">
                 <div className="contact-icon">📍</div>
                 <div>
-                  <div className="contact-label">Location</div>
-                  <span className="contact-value">
-                    Cairo, Egypt · Remote available worldwide
-                  </span>
+                  <div className="contact-label">{c.location}</div>
+                  <span className="contact-value">{c.locationValue}</span>
                 </div>
               </div>
             </div>
@@ -177,7 +171,7 @@ export default function Contact() {
               className="btn btn-wa btn-wa-full"
             >
               <FaWhatsapp size={20} />
-              Chat on WhatsApp →
+              {c.chat}
             </a>
             <div className="contact-socials" style={{ marginTop: "20px" }}>
               <a
@@ -239,47 +233,49 @@ export default function Contact() {
             >
               <div className="form-group">
                 <label htmlFor="name">
-                  Name <span className="accent">*</span>
+                  {c.form.name} <span className="accent">*</span>
                 </label>
                 <input
                   type="text"
                   id="name"
                   name="from_name"
-                  placeholder="Your full name"
+                  placeholder={c.form.namePh}
                   autoComplete="off"
                   className={errors.name ? "error" : ""}
                   onChange={() => clearError("name")}
                 />
-                <span className="form-error">{errors.name || ""}</span>
+                <span className="form-error">{errors.name ? c.errors.name : ""}</span>
               </div>
               <div className="form-group">
                 <label htmlFor="email">
-                  Email <span className="accent">*</span>
+                  {c.form.email} <span className="accent">*</span>
                 </label>
                 <input
                   type="email"
                   id="email"
                   name="reply_to"
-                  placeholder="your@email.com"
+                  dir="ltr"
+                  placeholder={c.form.emailPh}
                   autoComplete="off"
                   className={errors.email ? "error" : ""}
                   onChange={() => clearError("email")}
                 />
-                <span className="form-error">{errors.email || ""}</span>
+                <span className="form-error">{errors.email ? c.errors.email : ""}</span>
               </div>
               <div className="form-group">
-                <label htmlFor="whatsapp">WhatsApp Number</label>
+                <label htmlFor="whatsapp">{c.form.whatsapp}</label>
                 <input
                   type="tel"
                   id="whatsapp"
                   name="whatsapp"
-                  placeholder="+966 5X XXX XXXX or +20 1XX XXXX XXX"
+                  dir="ltr"
+                  placeholder={c.form.whatsappPh}
                   autoComplete="off"
                 />
               </div>
               <div className="form-group">
                 <label htmlFor="projectType">
-                  Project Type <span className="accent">*</span>
+                  {c.form.type} <span className="accent">*</span>
                 </label>
                 <select
                   id="projectType"
@@ -289,36 +285,34 @@ export default function Contact() {
                   defaultValue=""
                 >
                   <option value="" disabled>
-                    Select your project type
+                    {c.form.typePh}
                   </option>
-                  <option value="Business Website">Business Website</option>
-                  <option value="E-Commerce">E-Commerce</option>
-                  <option value="Landing Page">Landing Page</option>
-                  <option value="Dashboard / Business System">
-                    Dashboard / Business System
-                  </option>
-                  <option value="WordPress Website">WordPress Website</option>
-                  <option value="Website Redesign">Website Redesign</option>
-                  <option value="Website Improvement">
-                    Website Improvement / Support
-                  </option>
-                  <option value="Other">Other</option>
+                  {/* value stays in English so the emails you receive are consistent */}
+                  {Object.entries(c.form.options).map(([value, label]) => (
+                    <option key={value} value={value}>
+                      {label}
+                    </option>
+                  ))}
                 </select>
-                <span className="form-error">{errors.projectType || ""}</span>
+                <span className="form-error">
+                  {errors.projectType ? c.errors.projectType : ""}
+                </span>
               </div>
               <div className="form-group">
                 <label htmlFor="message">
-                  Project Description <span className="accent">*</span>
+                  {c.form.message} <span className="accent">*</span>
                 </label>
                 <textarea
                   id="message"
                   name="message"
                   rows={5}
-                  placeholder="Your business, what you need, and your current website link (if you have one)..."
+                  placeholder={c.form.messagePh}
                   className={errors.message ? "error" : ""}
                   onChange={() => clearError("message")}
                 ></textarea>
-                <span className="form-error">{errors.message || ""}</span>
+                <span className="form-error">
+                  {errors.message ? c.errors.message : ""}
+                </span>
               </div>
               <button
                 type="submit"
@@ -332,8 +326,8 @@ export default function Contact() {
                   </>
                 ) : (
                   <>
-                    <span className="btn-text">Send Message</span>
-                    <span className="btn-arrow">→</span>
+                    <span className="btn-text">{c.form.send}</span>
+                    <span className="btn-arrow">{t.common.arrow}</span>
                   </>
                 )}
               </button>

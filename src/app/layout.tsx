@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import { GoogleAnalytics } from "@next/third-parties/google";
 import AnalyticsProvider from "./components/analytics/AnalyticsProvider";
+import { LanguageProvider } from "./i18n/LanguageProvider";
 
 // Change this one line if you move to a custom domain
 const SITE_URL = "https://mazen-studio.vercel.app";
@@ -111,7 +112,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en">
+    <html lang="en" suppressHydrationWarning>
       <head>
         {/* Google Search Console Verification */}
         <meta
@@ -127,8 +128,15 @@ export default function RootLayout({
           crossOrigin="anonymous"
         />
         <link
-          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
           rel="stylesheet"
+        />
+
+        {/* Apply the saved language (lang/dir) before first paint to avoid an LTR→RTL flash */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var p=new URLSearchParams(location.search).get("lang");var l=(p==="ar"||p==="en")?p:localStorage.getItem("lang");if(l==="ar"){var d=document.documentElement;d.lang="ar";d.dir="rtl";}}catch(e){}})();`,
+          }}
         />
 
         {/* Structured Data - Person */}
@@ -183,7 +191,9 @@ export default function RootLayout({
       </head>
 
       <body className="dark">
-        <AnalyticsProvider>{children}</AnalyticsProvider>
+        <LanguageProvider>
+          <AnalyticsProvider>{children}</AnalyticsProvider>
+        </LanguageProvider>
       </body>
 
       {/* Google Analytics 4 */}

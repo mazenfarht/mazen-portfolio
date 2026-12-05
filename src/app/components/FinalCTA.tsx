@@ -1,37 +1,25 @@
+"use client";
+
 import { FaWhatsapp } from "react-icons/fa";
+import { useT } from "../i18n/LanguageProvider";
 
 export default function FinalCTA() {
-  //   const handleAnchorClick = (
-  //     e: React.MouseEvent<HTMLAnchorElement>,
-  //     href: string
-  //   ) => {
-  //     const target = document.querySelector(href);
-  //     if (target) {
-  //       e.preventDefault();
-  //       const navbar = document.getElementById("navbar");
-  //       const offset = navbar ? navbar.offsetHeight : 70;
-  //       const top = target.getBoundingClientRect().top + window.scrollY - offset;
-  //       window.scrollTo({ top, behavior: "smooth" });
-  //     }
-  //   };
-
+  const t = useT();
   return (
     <section className="section final-cta-section">
       <div className="container">
         <div className="final-cta-inner reveal">
-          <div className="final-cta-label">Have a project in mind?</div>
+          <div className="final-cta-label">{t.finalCta.label}</div>
           <h2 className="final-cta-heading">
-            Let&apos;s build it
+            {t.finalCta.title1}
             <br />
-            <span className="accent">for your business.</span>
+            <span className="accent">{t.finalCta.title2}</span>
           </h2>
-          <p className="final-cta-desc">
-            Send me your website or your company&apos;s services, and I&apos;ll tell
-            you the first three things I would review.
-          </p>
+          <p className="final-cta-desc">{t.finalCta.desc}</p>
           <div className="final-cta-actions">
             <a href="#contact" className="btn btn-primary btn-lg">
-              Start a Project <span className="btn-arrow">→</span>
+              {t.finalCta.start}{" "}
+              <span className="btn-arrow">{t.common.arrow}</span>
             </a>
             <a
               href="https://wa.me/201142330408"
@@ -40,7 +28,7 @@ export default function FinalCTA() {
               className="btn btn-wa btn-lg"
             >
               <FaWhatsapp size={20} />
-              Chat on WhatsApp
+              {t.finalCta.whatsapp}
             </a>
           </div>
         </div>

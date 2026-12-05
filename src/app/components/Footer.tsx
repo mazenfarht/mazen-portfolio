@@ -1,19 +1,22 @@
+"use client";
+
+import { useT } from "../i18n/LanguageProvider";
+
 export default function Footer() {
+  const t = useT();
   return (
     <footer className="footer">
       <div className="container">
         <div className="footer-inner">
-          <div className="footer-logo">
+          <div className="footer-logo" dir="ltr">
             <span className="accent">&lt;</span>
             MMS
             <span className="accent">/&gt;</span>
-            <div className="footer-tagline">
-              Web Development · Egypt &amp; Saudi Arabia
-            </div>
+            <div className="footer-tagline">{t.footer.tagline}</div>
           </div>
 
           <div className="footer-links">
-            <a href="mailto:mazenmostafa2022@gmail.com">Email</a>
+            <a href="mailto:mazenmostafa2022@gmail.com">{t.footer.email}</a>
 
             <a
               href="https://wa.me/201142330408"
@@ -40,7 +43,7 @@ export default function Footer() {
             </a>
           </div>
 
-          <div className="footer-copy">© 2026 Mazen Mostafa Sayed</div>
+          <div className="footer-copy">{t.footer.copy}</div>
         </div>
       </div>
     </footer>

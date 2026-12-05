@@ -1,36 +1,34 @@
+"use client";
+
+import { sectionNo } from "../data/testimonials";
+import { useT } from "../i18n/LanguageProvider";
+
 export default function About() {
+  const t = useT();
+  const a = t.about;
   return (
     <section className="section about" id="about">
       <div className="container">
-        <div className="section-label reveal">05 — About</div>
+        <div className="section-label reveal">{sectionNo(6)} — {a.label}</div>
         <div className="about-grid">
           <div className="about-text">
             <h2 className="section-title reveal">
-              Building websites
+              {a.title1}
               <br />
-              <span className="accent">for real businesses.</span>
+              <span className="accent">{a.title2}</span>
             </h2>
             <p className="reveal">
-              I&apos;m <strong>Mazen Mostafa</strong>, a web developer based in
-              Egypt. I help companies turn their services, products and
-              expertise into clear, professional websites — especially
-              corporate, industrial and contracting companies — using WordPress
-              and modern frameworks like Next.js.
+              {a.p1Before}
+              <strong>{a.p1Name}</strong>
+              {a.p1After}
             </p>
             <p className="reveal">
-              I currently work as a Web Developer at Anzemah, a web development
-              company serving regional clients, alongside my freelance work.
-              I&apos;ve built corporate websites for a Saudi contracting and
-              industrial group (AAFCE, Eastern Petra and Al Faraj Group), and
-              worked on exhibition, education and business websites for clients
-              in Egypt, Saudi Arabia and abroad.
+              {a.p2}
             </p>
             <p className="reveal">
-              My approach is simple: understand the business first, organize
-              its services and content clearly, build it properly, and deliver
-              it on time. I focus on outcomes — not just on writing code.
+              {a.p3}
             </p>
-            <div className="about-tech-line reveal">
+            <div className="about-tech-line reveal" dir="ltr">
               React.js · Next.js · TypeScript · WordPress · JavaScript ·
               Tailwind CSS · REST APIs
             </div>
@@ -60,7 +58,7 @@ export default function About() {
             </div>
           </div>
           <div className="about-visual reveal">
-            <div className="code-card">
+            <div className="code-card" dir="ltr">
               <div className="code-header">
                 <span className="dot red"></span>
                 <span className="dot yellow"></span>
@@ -113,10 +111,8 @@ export default function About() {
             <div className="about-badge">
               <span className="badge-icon">💼</span>
               <div>
-                <div className="badge-title">Anzemah — Web Development</div>
-                <div className="badge-sub">
-                  Web Developer · Also Freelance
-                </div>
+                <div className="badge-title">{a.badgeTitle}</div>
+                <div className="badge-sub">{a.badgeSub}</div>
               </div>
             </div>
           </div>

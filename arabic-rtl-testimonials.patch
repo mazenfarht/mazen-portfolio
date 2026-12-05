@@ -1,0 +1,3238 @@
+diff --git a/src/app/components/About.tsx b/src/app/components/About.tsx
+index 717c122..b107f73 100644
+--- a/src/app/components/About.tsx
++++ b/src/app/components/About.tsx
+@@ -1,36 +1,34 @@
++"use client";
++
++import { sectionNo } from "../data/testimonials";
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function About() {
++  const t = useT();
++  const a = t.about;
+   return (
+     <section className="section about" id="about">
+       <div className="container">
+-        <div className="section-label reveal">05 — About</div>
++        <div className="section-label reveal">{sectionNo(6)} — {a.label}</div>
+         <div className="about-grid">
+           <div className="about-text">
+             <h2 className="section-title reveal">
+-              Building websites
++              {a.title1}
+               <br />
+-              <span className="accent">for real businesses.</span>
++              <span className="accent">{a.title2}</span>
+             </h2>
+             <p className="reveal">
+-              I&apos;m <strong>Mazen Mostafa</strong>, a web developer based in
+-              Egypt. I help companies turn their services, products and
+-              expertise into clear, professional websites — especially
+-              corporate, industrial and contracting companies — using WordPress
+-              and modern frameworks like Next.js.
++              {a.p1Before}
++              <strong>{a.p1Name}</strong>
++              {a.p1After}
+             </p>
+             <p className="reveal">
+-              I currently work as a Web Developer at Anzemah, a web development
+-              company serving regional clients, alongside my freelance work.
+-              I&apos;ve built corporate websites for a Saudi contracting and
+-              industrial group (AAFCE, Eastern Petra and Al Faraj Group), and
+-              worked on exhibition, education and business websites for clients
+-              in Egypt, Saudi Arabia and abroad.
++              {a.p2}
+             </p>
+             <p className="reveal">
+-              My approach is simple: understand the business first, organize
+-              its services and content clearly, build it properly, and deliver
+-              it on time. I focus on outcomes — not just on writing code.
++              {a.p3}
+             </p>
+-            <div className="about-tech-line reveal">
++            <div className="about-tech-line reveal" dir="ltr">
+               React.js · Next.js · TypeScript · WordPress · JavaScript ·
+               Tailwind CSS · REST APIs
+             </div>
+@@ -60,7 +58,7 @@ export default function About() {
+             </div>
+           </div>
+           <div className="about-visual reveal">
+-            <div className="code-card">
++            <div className="code-card" dir="ltr">
+               <div className="code-header">
+                 <span className="dot red"></span>
+                 <span className="dot yellow"></span>
+@@ -113,10 +111,8 @@ export default function About() {
+             <div className="about-badge">
+               <span className="badge-icon">💼</span>
+               <div>
+-                <div className="badge-title">Anzemah — Web Development</div>
+-                <div className="badge-sub">
+-                  Web Developer · Also Freelance
+-                </div>
++                <div className="badge-title">{a.badgeTitle}</div>
++                <div className="badge-sub">{a.badgeSub}</div>
+               </div>
+             </div>
+           </div>
+diff --git a/src/app/components/CaseStudy.tsx b/src/app/components/CaseStudy.tsx
+index 42070a3..256ee36 100644
+--- a/src/app/components/CaseStudy.tsx
++++ b/src/app/components/CaseStudy.tsx
+@@ -1,80 +1,70 @@
+-const WA_LINK =
+-  "https://wa.me/201142330408?text=Hello%20Mazen%2C%20I%27d%20like%20a%20similar%20structure%20for%20my%20company.%20My%20website%3A%20";
++"use client";
++
++import { useT } from "../i18n/LanguageProvider";
+ 
+ const sites = [
+   {
+     name: "AAFCE",
+-    note: "Construction & MEP contractor",
++    key: "aafce",
+     img: "/AAFCE.png",
+     href: "https://aafce.alfarajgroupsa.com/",
+   },
+   {
+     name: "Eastern Petra",
+-    note: "Company website",
++    key: "petra",
+     img: "/Est.png",
+     href: "https://easternpetra.host/",
+   },
+   {
+     name: "Al Faraj Group",
+-    note: "Group corporate website",
++    key: "group",
+     img: "/ALFARAJ.png",
+     href: "https://alfarajgroupsa.com/",
+   },
+-];
++] as const;
+ 
+ export default function CaseStudy() {
++  const t = useT();
++  const cs = t.caseStudy;
++  const waLink = `https://wa.me/201142330408?text=${encodeURIComponent(
++    cs.waStructure
++  )}`;
++
+   return (
+     <section className="section case-study" id="case-study">
+       <div className="container">
+-        <div className="section-label reveal">Case Study</div>
++        <div className="section-label reveal">{cs.label}</div>
+         <h2 className="section-title reveal">
+-          Al Faraj Group
++          {cs.title1}
+           <br />
+-          <span className="accent">3 Websites for a Saudi Group.</span>
++          <span className="accent">{cs.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          Contracting · MEP · Industrial — Saudi Arabia
+-        </p>
++        <p className="section-sub reveal">{cs.sub}</p>
+ 
+         <div className="cs-grid">
+           <div className="cs-block reveal">
+-            <div className="cs-label">The Challenge</div>
++            <div className="cs-label">{cs.challengeLabel}</div>
+             {/* TODO: replace with the real starting problem in your own words */}
+-            <p>
+-              A Saudi group operating across contracting, engineering,
+-              manufacturing and MEP needed each of its companies to have a
+-              clear, professional digital presence that explains its services
+-              and capabilities quickly.
+-            </p>
++            <p>{cs.challenge}</p>
+           </div>
+ 
+           <div className="cs-block reveal">
+-            <div className="cs-label">What I Did</div>
+-            <p>
+-              I handled each website end to end: understanding the business,
+-              organizing services and content, UI/UX design, development,
+-              responsive implementation, performance, SEO basics and deployment.
+-            </p>
++            <div className="cs-label">{cs.didLabel}</div>
++            <p>{cs.did}</p>
+           </div>
+ 
+           <div className="cs-block reveal">
+-            <div className="cs-label">Key Improvements</div>
++            <div className="cs-label">{cs.improvementsLabel}</div>
+             <ul className="cs-list">
+-              <li>Services and sectors organized in a clear structure</li>
+-              <li>Stronger presentation of services and projects</li>
+-              <li>Responsive, mobile-friendly experience</li>
+-              <li>Performance optimization and faster loading</li>
+-              <li>SEO basics</li>
++              {cs.improvements.map((item) => (
++                <li key={item}>{item}</li>
++              ))}
+             </ul>
+           </div>
+ 
+           <div className="cs-block reveal">
+-            <div className="cs-label">Result</div>
+-            <p>
+-              Delivered three websites for the group — Al Faraj Group, AAFCE and
+-              Eastern Petra. A fourth website (Performance Oasis) is currently
+-              in progress.
+-            </p>
++            <div className="cs-label">{cs.resultLabel}</div>
++            <p>{cs.result}</p>
+           </div>
+         </div>
+ 
+@@ -90,25 +80,22 @@ export default function CaseStudy() {
+               <img src={s.img} alt={s.name} loading="lazy" />
+               <div className="cs-site-info">
+                 <strong>{s.name}</strong>
+-                <span>{s.note}</span>
+-                <span className="cs-link">Live Site →</span>
++                <span>{cs.sites[s.key]}</span>
++                <span className="cs-link">{cs.liveSite}</span>
+               </div>
+             </a>
+           ))}
+         </div>
+ 
+         <div className="cs-cta reveal">
+-          <p>
+-            Have a company with many services or projects? Send me your website
+-            and I&apos;ll tell you how I would structure it.
+-          </p>
++          <p>{cs.ctaText}</p>
+           <a
+-            href={WA_LINK}
++            href={waLink}
+             target="_blank"
+             rel="noopener noreferrer"
+             className="btn btn-primary btn-lg"
+           >
+-            Get a Similar Structure →
++            {cs.ctaButton}
+           </a>
+         </div>
+       </div>
+diff --git a/src/app/components/Contact.tsx b/src/app/components/Contact.tsx
+index a083915..d0b06d9 100644
+--- a/src/app/components/Contact.tsx
++++ b/src/app/components/Contact.tsx
+@@ -3,6 +3,8 @@
+ import { FaWhatsapp } from "react-icons/fa";
+ 
+ import { useEffect, useRef, useState } from "react";
++import { sectionNo } from "../data/testimonials";
++import { useT } from "../i18n/LanguageProvider";
+ 
+ declare global {
+   interface Window {
+@@ -19,9 +21,11 @@ declare global {
+ }
+ 
+ export default function Contact() {
++  const t = useT();
++  const c = t.contact;
+   const formRef = useRef<HTMLFormElement>(null);
+   const [submitting, setSubmitting] = useState(false);
+-  const [errors, setErrors] = useState<Record<string, string>>({});
++  const [errors, setErrors] = useState<Record<string, boolean>>({});
+   const [toasts, setToasts] = useState<
+     { id: number; message: string; type: "success" | "error" }[]
+   >([]);
+@@ -47,7 +51,7 @@ export default function Contact() {
+   };
+ 
+   const clearError = (field: string) => {
+-    setErrors((prev) => ({ ...prev, [field]: "" }));
++    setErrors((prev) => ({ ...prev, [field]: false }));
+   };
+ 
+   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+@@ -66,25 +70,24 @@ export default function Contact() {
+       form.querySelector("#projectType") as HTMLSelectElement
+     ).value;
+ 
+-    const newErrors: Record<string, string> = {};
++    const newErrors: Record<string, boolean> = {};
+     let valid = true;
+ 
+     if (!name || name.length < 2) {
+-      newErrors.name = "Please enter your name (at least 2 characters).";
++      newErrors.name = true;
+       valid = false;
+     }
+     const emailReg = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+     if (!email || !emailReg.test(email)) {
+-      newErrors.email = "Please enter a valid email address.";
++      newErrors.email = true;
+       valid = false;
+     }
+     if (!projectType) {
+-      newErrors.projectType = "Please select a project type.";
++      newErrors.projectType = true;
+       valid = false;
+     }
+     if (!message || message.length < 10) {
+-      newErrors.message =
+-        "Please describe your project (at least 10 characters).";
++      newErrors.message = true;
+       valid = false;
+     }
+ 
+@@ -99,14 +102,11 @@ export default function Contact() {
+         form,
+         "KP5mi6DBn6TsWj0jp"
+       );
+-      showToast("Message sent! I'll get back to you soon. 🚀", "success");
++      showToast(c.toastOk, "success");
+       form.reset();
+     } catch (err) {
+       console.error("EmailJS error:", err);
+-      showToast(
+-        "Failed to send message. Please try WhatsApp or email me directly.",
+-        "error"
+-      );
++      showToast(c.toastFail, "error");
+     } finally {
+       setSubmitting(false);
+     }
+@@ -115,31 +115,26 @@ export default function Contact() {
+   return (
+     <section className="section contact" id="contact">
+       <div className="container">
+-        <div className="section-label reveal">07 — Contact</div>
++        <div className="section-label reveal">{sectionNo(8)} — {c.label}</div>
+         <h2 className="section-title reveal">
+-          Send Me Your Website
++          {c.title1}
+           <br />
+-          <span className="accent">Or Your Services.</span>
++          <span className="accent">{c.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          I&apos;ll reply with the first three things I would review or structure
+-        </p>
++        <p className="section-sub reveal">{c.sub}</p>
+         <div className="contact-grid">
+           <div className="contact-info reveal">
+-            <h3>Get in Touch</h3>
+-            <p>
+-              Whether you have a project ready to start or just want to
+-              understand what&apos;s possible — I&apos;d love to hear about your
+-              business and what you need.
+-            </p>
++            <h3>{c.infoTitle}</h3>
++            <p>{c.infoText}</p>
+             <div className="contact-items">
+               <div className="contact-item">
+                 <div className="contact-icon">✉️</div>
+                 <div>
+-                  <div className="contact-label">Email</div>
++                  <div className="contact-label">{c.email}</div>
+                   <a
+                     href="mailto:mazenmostafa2022@gmail.com"
+                     className="contact-value"
++                    dir="ltr"
+                   >
+                     mazenmostafa2022@gmail.com
+                   </a>
+@@ -148,13 +143,14 @@ export default function Contact() {
+               <div className="contact-item">
+                 <div className="contact-icon">💬</div>
+                 <div>
+-                  <div className="contact-label">WhatsApp</div>
++                  <div className="contact-label">{c.whatsapp}</div>
+ 
+                   <a
+                     href="https://wa.me/201142330408"
+                     target="_blank"
+                     rel="noopener noreferrer"
+                     className="contact-value"
++                    dir="ltr"
+                   >
+                     +20 1142330408
+                   </a>
+@@ -163,10 +159,8 @@ export default function Contact() {
+               <div className="contact-item">
+                 <div className="contact-icon">📍</div>
+                 <div>
+-                  <div className="contact-label">Location</div>
+-                  <span className="contact-value">
+-                    Cairo, Egypt · Remote available worldwide
+-                  </span>
++                  <div className="contact-label">{c.location}</div>
++                  <span className="contact-value">{c.locationValue}</span>
+                 </div>
+               </div>
+             </div>
+@@ -177,7 +171,7 @@ export default function Contact() {
+               className="btn btn-wa btn-wa-full"
+             >
+               <FaWhatsapp size={20} />
+-              Chat on WhatsApp →
++              {c.chat}
+             </a>
+             <div className="contact-socials" style={{ marginTop: "20px" }}>
+               <a
+@@ -239,47 +233,49 @@ export default function Contact() {
+             >
+               <div className="form-group">
+                 <label htmlFor="name">
+-                  Name <span className="accent">*</span>
++                  {c.form.name} <span className="accent">*</span>
+                 </label>
+                 <input
+                   type="text"
+                   id="name"
+                   name="from_name"
+-                  placeholder="Your full name"
++                  placeholder={c.form.namePh}
+                   autoComplete="off"
+                   className={errors.name ? "error" : ""}
+                   onChange={() => clearError("name")}
+                 />
+-                <span className="form-error">{errors.name || ""}</span>
++                <span className="form-error">{errors.name ? c.errors.name : ""}</span>
+               </div>
+               <div className="form-group">
+                 <label htmlFor="email">
+-                  Email <span className="accent">*</span>
++                  {c.form.email} <span className="accent">*</span>
+                 </label>
+                 <input
+                   type="email"
+                   id="email"
+                   name="reply_to"
+-                  placeholder="your@email.com"
++                  dir="ltr"
++                  placeholder={c.form.emailPh}
+                   autoComplete="off"
+                   className={errors.email ? "error" : ""}
+                   onChange={() => clearError("email")}
+                 />
+-                <span className="form-error">{errors.email || ""}</span>
++                <span className="form-error">{errors.email ? c.errors.email : ""}</span>
+               </div>
+               <div className="form-group">
+-                <label htmlFor="whatsapp">WhatsApp Number</label>
++                <label htmlFor="whatsapp">{c.form.whatsapp}</label>
+                 <input
+                   type="tel"
+                   id="whatsapp"
+                   name="whatsapp"
+-                  placeholder="+966 5X XXX XXXX or +20 1XX XXXX XXX"
++                  dir="ltr"
++                  placeholder={c.form.whatsappPh}
+                   autoComplete="off"
+                 />
+               </div>
+               <div className="form-group">
+                 <label htmlFor="projectType">
+-                  Project Type <span className="accent">*</span>
++                  {c.form.type} <span className="accent">*</span>
+                 </label>
+                 <select
+                   id="projectType"
+@@ -289,36 +285,34 @@ export default function Contact() {
+                   defaultValue=""
+                 >
+                   <option value="" disabled>
+-                    Select your project type
+-                  </option>
+-                  <option value="Business Website">Business Website</option>
+-                  <option value="E-Commerce">E-Commerce</option>
+-                  <option value="Landing Page">Landing Page</option>
+-                  <option value="Dashboard / Business System">
+-                    Dashboard / Business System
+-                  </option>
+-                  <option value="WordPress Website">WordPress Website</option>
+-                  <option value="Website Redesign">Website Redesign</option>
+-                  <option value="Website Improvement">
+-                    Website Improvement / Support
++                    {c.form.typePh}
+                   </option>
+-                  <option value="Other">Other</option>
++                  {/* value stays in English so the emails you receive are consistent */}
++                  {Object.entries(c.form.options).map(([value, label]) => (
++                    <option key={value} value={value}>
++                      {label}
++                    </option>
++                  ))}
+                 </select>
+-                <span className="form-error">{errors.projectType || ""}</span>
++                <span className="form-error">
++                  {errors.projectType ? c.errors.projectType : ""}
++                </span>
+               </div>
+               <div className="form-group">
+                 <label htmlFor="message">
+-                  Project Description <span className="accent">*</span>
++                  {c.form.message} <span className="accent">*</span>
+                 </label>
+                 <textarea
+                   id="message"
+                   name="message"
+                   rows={5}
+-                  placeholder="Your business, what you need, and your current website link (if you have one)..."
++                  placeholder={c.form.messagePh}
+                   className={errors.message ? "error" : ""}
+                   onChange={() => clearError("message")}
+                 ></textarea>
+-                <span className="form-error">{errors.message || ""}</span>
++                <span className="form-error">
++                  {errors.message ? c.errors.message : ""}
++                </span>
+               </div>
+               <button
+                 type="submit"
+@@ -332,8 +326,8 @@ export default function Contact() {
+                   </>
+                 ) : (
+                   <>
+-                    <span className="btn-text">Send Message</span>
+-                    <span className="btn-arrow">→</span>
++                    <span className="btn-text">{c.form.send}</span>
++                    <span className="btn-arrow">{t.common.arrow}</span>
+                   </>
+                 )}
+               </button>
+diff --git a/src/app/components/FAQ.tsx b/src/app/components/FAQ.tsx
+index bbf779b..8781ff7 100644
+--- a/src/app/components/FAQ.tsx
++++ b/src/app/components/FAQ.tsx
+@@ -1,66 +1,11 @@
+ "use client";
+ 
+ import { useState } from "react";
+-
+-interface FAQItem {
+-  question: string;
+-  answer: string;
+-}
+-
+-const faqData: FAQItem[] = [
+-  {
+-    question: "What types of businesses do you work with?",
+-    answer:
+-      "I've worked with a Saudi contracting and industrial group, exhibition organizers, an international business school, and companies across Egypt. Any established business that needs a clear, professional website is a good fit.",
+-  },
+-  {
+-    question: "How long does a website take to build?",
+-    answer:
+-      "It depends on the complexity. A simple landing page can be ready in 3–7 days. A business website typically takes 2–4 weeks. An e-commerce store or business system can take 4–8 weeks or more. You'll get a clear timeline in my proposal before we start. Timelines also depend on how quickly I receive your content and feedback.",
+-  },
+-  {
+-    question: "How much does a website cost?",
+-    answer:
+-      "Pricing depends on the number of pages, the features and the content. Send me a description of what you need and I'll send a clear quote before any work starts, with no hidden costs.",
+-  },
+-  {
+-    question: "Can you review my current website for free?",
+-    answer:
+-      "Yes. Send me your website link and I'll tell you the first three things I would review: how clearly your services are presented, the mobile experience, and how easy it is for customers to contact you.",
+-  },
+-  {
+-    question: "Do you handle both design and development?",
+-    answer:
+-      "Yes. I handle the full project, from deciding the look and feel of your website to building and launching it. If you already have a design or a specific vision, I can work from that too. You'll see progress along the way and can give feedback and request revisions before launch.",
+-  },
+-  {
+-    question: "Can you improve or update an existing website?",
+-    answer:
+-      "Yes. If you have an existing website that needs updates, better performance, or new features, I can take a look and tell you what's possible. I'm comfortable working with sites built on WordPress as well as custom React and Next.js projects, including ones built by someone else.",
+-  },
+-  {
+-    question: "Do you work with Saudi clients remotely?",
+-    answer:
+-      "Yes, absolutely. I work with clients in Saudi Arabia fully remotely. Communication is handled via WhatsApp, email, or video calls, whichever is most convenient for you, and I'm comfortable working in both Arabic and English. Project files and updates are shared digitally throughout the process.",
+-  },
+-  {
+-    question: "Who owns the website, and do you help with hosting and domains?",
+-    answer:
+-      "You do. Once the project is complete and paid for, the website and its content belong to you. I can also help you choose and set up a domain and hosting, so you don't have to figure out the technical side on your own.",
+-  },
+-  {
+-    question: "Do you provide support after launch?",
+-    answer:
+-      "Yes. After launch I'm available for follow-up support, content updates, bug fixes, and improvements. We can agree on a support arrangement that makes sense for your business.",
+-  },
+-  {
+-    question: "How do we start a project?",
+-    answer:
+-      "Simple: send me a message using the contact form below, or reach out on WhatsApp. Tell me a little about your business and what you need, and I'll reply within 24 hours to discuss the details and next steps. You'll work directly with me, with no middlemen.",
+-  },
+-];
++import { sectionNo } from "../data/testimonials";
++import { useT } from "../i18n/LanguageProvider";
+ 
+ export default function FAQ() {
++  const t = useT();
+   const [openIndex, setOpenIndex] = useState<number | null>(null);
+ 
+   const handleClick = (index: number) => {
+@@ -70,15 +15,14 @@ export default function FAQ() {
+   return (
+     <section className="section faq-section" id="faq">
+       <div className="container">
+-        <div className="section-label reveal">06 — FAQ</div>
++        <div className="section-label reveal">{sectionNo(7)} — {t.faq.label}</div>
+         <h2 className="section-title reveal">
+-          Common <span className="accent">Questions</span>
++          {t.faq.title1}
++          <span className="accent">{t.faq.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          Everything you need to know before we start working together
+-        </p>
++        <p className="section-sub reveal">{t.faq.sub}</p>
+         <div className="faq-list">
+-          {faqData.map((item, index) => (
++          {t.faq.items.map((item, index) => (
+             <div
+               key={index}
+               className={`faq-item${openIndex === index ? " open" : ""}`}
+diff --git a/src/app/components/FinalCTA.tsx b/src/app/components/FinalCTA.tsx
+index ebb3bf9..9fb76aa 100644
+--- a/src/app/components/FinalCTA.tsx
++++ b/src/app/components/FinalCTA.tsx
+@@ -1,37 +1,25 @@
++"use client";
++
+ import { FaWhatsapp } from "react-icons/fa";
++import { useT } from "../i18n/LanguageProvider";
+ 
+ export default function FinalCTA() {
+-  //   const handleAnchorClick = (
+-  //     e: React.MouseEvent<HTMLAnchorElement>,
+-  //     href: string
+-  //   ) => {
+-  //     const target = document.querySelector(href);
+-  //     if (target) {
+-  //       e.preventDefault();
+-  //       const navbar = document.getElementById("navbar");
+-  //       const offset = navbar ? navbar.offsetHeight : 70;
+-  //       const top = target.getBoundingClientRect().top + window.scrollY - offset;
+-  //       window.scrollTo({ top, behavior: "smooth" });
+-  //     }
+-  //   };
+-
++  const t = useT();
+   return (
+     <section className="section final-cta-section">
+       <div className="container">
+         <div className="final-cta-inner reveal">
+-          <div className="final-cta-label">Have a project in mind?</div>
++          <div className="final-cta-label">{t.finalCta.label}</div>
+           <h2 className="final-cta-heading">
+-            Let&apos;s build it
++            {t.finalCta.title1}
+             <br />
+-            <span className="accent">for your business.</span>
++            <span className="accent">{t.finalCta.title2}</span>
+           </h2>
+-          <p className="final-cta-desc">
+-            Send me your website or your company&apos;s services, and I&apos;ll tell
+-            you the first three things I would review.
+-          </p>
++          <p className="final-cta-desc">{t.finalCta.desc}</p>
+           <div className="final-cta-actions">
+             <a href="#contact" className="btn btn-primary btn-lg">
+-              Start a Project <span className="btn-arrow">→</span>
++              {t.finalCta.start}{" "}
++              <span className="btn-arrow">{t.common.arrow}</span>
+             </a>
+             <a
+               href="https://wa.me/201142330408"
+@@ -40,7 +28,7 @@ export default function FinalCTA() {
+               className="btn btn-wa btn-lg"
+             >
+               <FaWhatsapp size={20} />
+-              Chat on WhatsApp
++              {t.finalCta.whatsapp}
+             </a>
+           </div>
+         </div>
+diff --git a/src/app/components/FloatingWhatsApp.tsx b/src/app/components/FloatingWhatsApp.tsx
+index 0a0e59f..db5f2a0 100644
+--- a/src/app/components/FloatingWhatsApp.tsx
++++ b/src/app/components/FloatingWhatsApp.tsx
+@@ -1,11 +1,16 @@
++"use client";
++
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function FloatingWhatsApp() {
++  const t = useT();
+   return (
+     <a
+       href="https://wa.me/201142330408"
+       target="_blank"
+       rel="noopener noreferrer"
+       className="wa-float"
+-      aria-label="Chat on WhatsApp"
++      aria-label={t.common.whatsappAria}
+     >
+       <svg viewBox="0 0 24 24" fill="currentColor" width="28" height="28">
+         <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+diff --git a/src/app/components/Footer.tsx b/src/app/components/Footer.tsx
+index c30cbca..8eed202 100644
+--- a/src/app/components/Footer.tsx
++++ b/src/app/components/Footer.tsx
+@@ -1,19 +1,22 @@
++"use client";
++
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function Footer() {
++  const t = useT();
+   return (
+     <footer className="footer">
+       <div className="container">
+         <div className="footer-inner">
+-          <div className="footer-logo">
++          <div className="footer-logo" dir="ltr">
+             <span className="accent">&lt;</span>
+             MMS
+             <span className="accent">/&gt;</span>
+-            <div className="footer-tagline">
+-              Web Development · Egypt &amp; Saudi Arabia
+-            </div>
++            <div className="footer-tagline">{t.footer.tagline}</div>
+           </div>
+ 
+           <div className="footer-links">
+-            <a href="mailto:mazenmostafa2022@gmail.com">Email</a>
++            <a href="mailto:mazenmostafa2022@gmail.com">{t.footer.email}</a>
+ 
+             <a
+               href="https://wa.me/201142330408"
+@@ -40,7 +43,7 @@ export default function Footer() {
+             </a>
+           </div>
+ 
+-          <div className="footer-copy">© 2026 Mazen Mostafa Sayed</div>
++          <div className="footer-copy">{t.footer.copy}</div>
+         </div>
+       </div>
+     </footer>
+diff --git a/src/app/components/Hero.tsx b/src/app/components/Hero.tsx
+index 0ab189e..34a85d3 100644
+--- a/src/app/components/Hero.tsx
++++ b/src/app/components/Hero.tsx
+@@ -2,15 +2,11 @@
+ 
+ import { useEffect, useRef } from "react";
+ import { FaWhatsapp } from "react-icons/fa";
+-const phrases = [
+-  "Business Websites",
+-  "Corporate & Industrial Websites",
+-  "Website Redesign",
+-  "WordPress Websites",
+-  "Next.js Websites",
+-];
++import { useT } from "../i18n/LanguageProvider";
+ 
+ export default function Hero() {
++  const t = useT();
++  const phrases = t.hero.phrases;
+   const typedRef = useRef<HTMLSpanElement>(null);
+   const canvasRef = useRef<HTMLCanvasElement>(null);
+ 
+@@ -21,6 +17,8 @@ export default function Hero() {
+     let isDeleting = false;
+     let timer: ReturnType<typeof setTimeout>;
+ 
++    if (typedRef.current) typedRef.current.textContent = "";
++
+     function type() {
+       const el = typedRef.current;
+ 
+@@ -55,7 +53,7 @@ export default function Hero() {
+     return () => {
+       clearTimeout(timer);
+     };
+-  }, []);
++  }, [phrases]);
+ 
+   // Matrix Background Effect
+   useEffect(() => {
+@@ -118,14 +116,15 @@ export default function Hero() {
+       <div className="hero-content">
+         <div className="hero-tag reveal">
+           <span className="dot"></span>
+-          Available for New Projects
++          {t.hero.tag}
+         </div>
+ 
+         <h1 className="hero-name reveal">
+-          <span className="line1">Mazen</span>
++          <span className="line1">{t.hero.name1}</span>
+ 
+           <span className="line2">
+-            Mostafa<span className="accent">.</span>
++            {t.hero.name2}
++            <span className="accent">.</span>
+           </span>
+         </h1>
+ 
+@@ -138,24 +137,25 @@ export default function Hero() {
+         </div>
+ 
+         <p className="hero-desc reveal">
+-          I build websites that make businesses{" "}
+-          <strong>easier to understand, trust, and engage with online</strong>.
+-          Corporate, industrial and contracting websites for companies in Saudi
+-          Arabia and Egypt — clear, fast, and aligned with your business.
++          {t.hero.descBefore}
++          <strong>{t.hero.descStrong}</strong>
++          {t.hero.descAfter}
+         </p>
+ 
+         <div className="hero-ctas reveal">
+           <a href="#case-study" className="btn btn-primary btn-lg">
+-            See the Al Faraj Case Study <span className="btn-arrow">→</span>
++            {t.hero.ctaCaseStudy} <span className="btn-arrow">{t.common.arrow}</span>
+           </a>
+ 
+           <a
+-            href="https://wa.me/201142330408?text=Hello%20Mazen%2C%20I%27d%20like%20a%20quick%20review%20of%20my%20company%20website%3A%20"
++            href={`https://wa.me/201142330408?text=${encodeURIComponent(
++              t.hero.waReview
++            )}`}
+             target="_blank"
+             rel="noopener noreferrer"
+             className="btn btn-primary btn-lg"
+           >
+-            Get a Free Website Review
++            {t.hero.ctaReview}
+           </a>
+ 
+           <a
+@@ -165,23 +165,21 @@ export default function Hero() {
+             className="btn btn-ghost flex items-center gap-2"
+           >
+             <FaWhatsapp size={20} />
+-            WhatsApp
++            {t.hero.whatsapp}
+           </a>
+         </div>
+ 
+         <div className="hero-badges reveal">
+-          <span className="hero-badge">🌍 Egypt &amp; Saudi Arabia</span>
+-
+-          <span className="hero-badge">🏢 Corporate Websites</span>
+-
+-          <span className="hero-badge">🏗️ Industrial &amp; Contracting</span>
+-
+-          <span className="hero-badge">⚡ WordPress &amp; Next.js</span>
++          {t.hero.badges.map((badge) => (
++            <span className="hero-badge" key={badge}>
++              {badge}
++            </span>
++          ))}
+         </div>
+       </div>
+ 
+       <div className="hero-scroll">
+-        <span>scroll</span>
++        <span>{t.hero.scroll}</span>
+         <div className="scroll-line"></div>
+       </div>
+     </section>
+diff --git a/src/app/components/Navbar.tsx b/src/app/components/Navbar.tsx
+index 79cfac7..003ac4b 100644
+--- a/src/app/components/Navbar.tsx
++++ b/src/app/components/Navbar.tsx
+@@ -1,6 +1,18 @@
+ "use client";
+ import { useEffect, useRef, useState } from "react";
++import { useLang } from "../i18n/LanguageProvider";
++import { trackEvent } from "../../lib/analytics";
++
++const LINKS = [
++  { key: "services", href: "#services" },
++  { key: "caseStudy", href: "#case-study" },
++  { key: "projects", href: "#projects" },
++  { key: "about", href: "#about" },
++  { key: "contact", href: "#contact" },
++] as const;
++
+ export default function Navbar() {
++  const { t, lang, toggleLang } = useLang();
+   const [scrolled, setScrolled] = useState(false);
+   const [menuOpen, setMenuOpen] = useState(false);
+   const navLinksRef = useRef<HTMLUListElement>(null);
+@@ -60,95 +72,66 @@ export default function Navbar() {
+       closeMenu();
+     }
+   };
++  const handleToggleLang = () => {
++    trackEvent("language_changed", { language: lang === "ar" ? "en" : "ar" });
++    toggleLang();
++  };
++
+   return (
+     <nav className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar">
+-      {" "}
+       <div className="nav-inner">
+-        {" "}
+         <a
+           href="#hero"
+           className="nav-logo"
++          dir="ltr"
+           onClick={(e) => handleAnchorClick(e, "#hero")}
+         >
+-          {" "}
+           <span className="accent">&lt;</span> MMS{" "}
+-          <span className="accent">/&gt;</span>{" "}
+-        </a>{" "}
++          <span className="accent">/&gt;</span>
++        </a>
+         <ul
+           className={`nav-links${menuOpen ? " open" : ""}`}
+           id="navLinks"
+           ref={navLinksRef}
+         >
+-          {" "}
+-          <li>
+-            {" "}
+-            <a
+-              href="#services"
+-              onClick={(e) => handleAnchorClick(e, "#services")}
+-            >
+-              {" "}
+-              Services{" "}
+-            </a>{" "}
+-          </li>{" "}
+-          <li>
+-            {" "}
+-            <a
+-              href="#case-study"
+-              onClick={(e) => handleAnchorClick(e, "#case-study")}
+-            >
+-              {" "}
+-              Case Study{" "}
+-            </a>{" "}
+-          </li>{" "}
+-          <li>
+-            {" "}
+-            <a
+-              href="#projects"
+-              onClick={(e) => handleAnchorClick(e, "#projects")}
+-            >
+-              {" "}
+-              Projects{" "}
+-            </a>{" "}
+-          </li>{" "}
+-          <li>
+-            {" "}
+-            <a href="#about" onClick={(e) => handleAnchorClick(e, "#about")}>
+-              {" "}
+-              About{" "}
+-            </a>{" "}
+-          </li>{" "}
+-          <li>
+-            {" "}
+-            <a
+-              href="#contact"
+-              onClick={(e) => handleAnchorClick(e, "#contact")}
+-            >
+-              {" "}
+-              Contact{" "}
+-            </a>{" "}
+-          </li>{" "}
+-        </ul>{" "}
++          {LINKS.map((link) => (
++            <li key={link.href}>
++              <a
++                href={link.href}
++                onClick={(e) => handleAnchorClick(e, link.href)}
++              >
++                {t.nav[link.key]}
++              </a>
++            </li>
++          ))}
++        </ul>
+         <div className="nav-right">
+-          {" "}
++          <button
++            type="button"
++            className="lang-toggle"
++            onClick={handleToggleLang}
++            aria-label={t.nav.switchAria}
++            lang={lang === "ar" ? "en" : "ar"}
++          >
++            {t.nav.switchLabel}
++          </button>
+           <a
+             href="#contact"
+             className="btn btn-primary btn-sm nav-cta-desktop"
+             onClick={(e) => handleAnchorClick(e, "#contact")}
+           >
+-            {" "}
+-            Start a Project →{" "}
+-          </a>{" "}
++            {t.nav.cta}
++          </a>
+           <button
+             className={`hamburger${menuOpen ? " active" : ""}`}
+             id="hamburger"
+-            aria-label="Menu"
++            aria-label={t.nav.menu}
+             onClick={() => setMenuOpen((prev) => !prev)}
+           >
+-            {" "}
+-            <span></span> <span></span> <span></span>{" "}
+-          </button>{" "}
+-        </div>{" "}
+-      </div>{" "}
++            <span></span> <span></span> <span></span>
++          </button>
++        </div>
++      </div>
+     </nav>
+   );
+ }
+diff --git a/src/app/components/ProcessSection.tsx b/src/app/components/ProcessSection.tsx
+index f113c03..5f30f06 100644
+--- a/src/app/components/ProcessSection.tsx
++++ b/src/app/components/ProcessSection.tsx
+@@ -1,72 +1,32 @@
++"use client";
++
++import { sectionNo } from "../data/testimonials";
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function ProcessSection() {
++  const t = useT();
+   return (
+     <section className="section process-section" id="process">
+       <div className="container">
+-        <div className="section-label reveal">04 — How I Work</div>
++        <div className="section-label reveal">{sectionNo(5)} — {t.process.label}</div>
+         <h2 className="section-title reveal">
+-          A Clear Process
++          {t.process.title1}
+           <br />
+-          <span className="accent">From Start to Launch</span>
++          <span className="accent">{t.process.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          Simple, transparent, and focused on getting your project done right
+-        </p>
++        <p className="section-sub reveal">{t.process.sub}</p>
+         <div className="process-steps">
+-          <div className="process-step reveal">
+-            <div className="process-step-num">01</div>
+-            <div className="process-step-body">
+-              <h3>Discovery</h3>
+-              <p>
+-                We start by understanding your business, your goals, your
+-                audience, and exactly what you need from the project. No
+-                assumptions — just clear requirements.
+-              </p>
++          {t.process.steps.map((step, i) => (
++            <div className="process-step reveal" key={step.title}>
++              <div className="process-step-num">
++                {String(i + 1).padStart(2, "0")}
++              </div>
++              <div className="process-step-body">
++                <h3>{step.title}</h3>
++                <p>{step.desc}</p>
++              </div>
+             </div>
+-          </div>
+-          <div className="process-step reveal">
+-            <div className="process-step-num">02</div>
+-            <div className="process-step-body">
+-              <h3>Proposal &amp; Timeline</h3>
+-              <p>
+-                I define the scope of work, provide a clear cost estimate, and
+-                set a realistic delivery timeline — so you know exactly what to
+-                expect and when.
+-              </p>
+-            </div>
+-          </div>
+-          <div className="process-step reveal">
+-            <div className="process-step-num">03</div>
+-            <div className="process-step-body">
+-              <h3>Design &amp; Development</h3>
+-              <p>
+-                I build your website or system and share progress throughout the
+-                project — you're always in the loop and can provide feedback as
+-                we go.
+-              </p>
+-            </div>
+-          </div>
+-          <div className="process-step reveal">
+-            <div className="process-step-num">04</div>
+-            <div className="process-step-body">
+-              <h3>Review &amp; Revisions</h3>
+-              <p>
+-                You review the work, and requested changes are implemented. Your
+-                satisfaction matters — we don't move to launch until you're
+-                happy with the result.
+-              </p>
+-            </div>
+-          </div>
+-          <div className="process-step reveal">
+-            <div className="process-step-num">05</div>
+-            <div className="process-step-body">
+-              <h3>Launch &amp; Handover</h3>
+-              <p>
+-                We launch the project and I hand over everything you need —
+-                files, access, and guidance on managing your new website or
+-                system going forward.
+-              </p>
+-            </div>
+-          </div>
++          ))}
+         </div>
+       </div>
+     </section>
+diff --git a/src/app/components/Projects.tsx b/src/app/components/Projects.tsx
+index 1b3a7b4..b2014dc 100644
+--- a/src/app/components/Projects.tsx
++++ b/src/app/components/Projects.tsx
+@@ -2,6 +2,27 @@
+ 
+ import { useState, useRef, useEffect } from "react";
+ import ProjectCard from "./ProjectCard";
++import { useLang, useT } from "../i18n/LanguageProvider";
++
++/** Translated button label used inside the project data below. */
++function Lbl({
++  k,
++}: {
++  k: "liveSite" | "liveDemo" | "github" | "githubArrow" | "demoSoon";
++}) {
++  const t = useT();
++  return <>{t.projects[k]}</>;
++}
++
++const FILTER_KEYS = [
++  "all",
++  "saudi",
++  "egypt",
++  "ecommerce",
++  "website",
++  "dashboard",
++  "landing",
++] as const;
+ 
+ const PROJECTS_PER_LOAD = 6;
+ 
+@@ -38,7 +59,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "AAFCE.png",
+@@ -80,7 +101,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-primary btn-sm"
+         >
+-          Live Demo →
++          <Lbl k="liveDemo" />
+         </a>
+         <a
+           href="https://github.com/mazenfarht/MERIDIAN-Architectural-Real-Estate"
+@@ -88,7 +109,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-outline btn-sm"
+         >
+-          GitHub
++          <Lbl k="github" />
+         </a>
+       </>
+     ),
+@@ -131,7 +152,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-outline btn-sm"
+         >
+-          GitHub →
++          <Lbl k="githubArrow" />
+         </a>
+         <span className="deployment-badge">🚧 Deployment in Progress</span>
+       </>
+@@ -174,7 +195,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "Paper.png",
+@@ -216,7 +237,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-primary btn-sm"
+         >
+-          Live Demo →
++          <Lbl k="liveDemo" />
+         </a>
+         <a
+           href="https://github.com/mazenfarht/nexcart-ecommerce"
+@@ -224,7 +245,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-outline btn-sm"
+         >
+-          GitHub
++          <Lbl k="github" />
+         </a>
+       </>
+     ),
+@@ -266,7 +287,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "Print2Pack.png",
+@@ -307,7 +328,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "Morocco Stitch.png",
+@@ -348,7 +369,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "ALFARAJ.png",
+@@ -390,7 +411,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-primary btn-sm"
+         >
+-          Live Demo →
++          <Lbl k="liveDemo" />
+         </a>
+         <a
+           href="https://github.com/mazenfarht/Lampa-E-commerce"
+@@ -398,7 +419,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-outline btn-sm"
+         >
+-          GitHub
++          <Lbl k="github" />
+         </a>
+       </>
+     ),
+@@ -440,7 +461,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "Afro.png",
+@@ -481,7 +502,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "NeuroTech.png",
+@@ -522,7 +543,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "swiss.png",
+@@ -558,7 +579,9 @@ const allProjects = [
+     techLine: "HTML5 · CSS3 · JavaScript · Responsive",
+     links: (
+       <>
+-        <span className="deployment-badge">🚧 Demo link coming soon</span>
++        <span className="deployment-badge">
++          <Lbl k="demoSoon" />
++        </span>
+       </>
+     ),
+     imageSrc: "cafe.png",
+@@ -600,7 +623,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-primary btn-sm"
+         >
+-          Live Demo →
++          <Lbl k="liveDemo" />
+         </a>
+         <a
+           href="https://github.com/mazenfarht/DENTAL-Clinic.git"
+@@ -608,7 +631,7 @@ const allProjects = [
+           rel="noopener noreferrer"
+           className="btn btn-outline btn-sm"
+         >
+-          GitHub
++          <Lbl k="github" />
+         </a>
+       </>
+     ),
+@@ -650,7 +673,7 @@ const allProjects = [
+         rel="noopener noreferrer"
+         className="btn btn-primary btn-sm"
+       >
+-        Live Site →
++        <Lbl k="liveSite" />
+       </a>
+     ),
+     imageSrc: "Est.png",
+@@ -681,6 +704,7 @@ const ORDER = [
+ const orderedProjects = ORDER.map((n) => allProjects.find((p) => p.num === n)!);
+ 
+ export default function Projects() {
++  const { t } = useLang();
+   const [currentFilter, setCurrentFilter] = useState("all");
+   const [visibleCount, setVisibleCount] = useState(PROJECTS_PER_LOAD);
+ 
+@@ -716,30 +740,21 @@ export default function Projects() {
+     }
+   };
+ 
+-  const filters = [
+-    { key: "all", label: "All" },
+-    { key: "saudi", label: "🇸🇦 Saudi Arabia" },
+-    { key: "egypt", label: "🇪🇬 Egypt" },
+-    { key: "ecommerce", label: "E-Commerce" },
+-    { key: "website", label: "Websites" },
+-    { key: "dashboard", label: "Dashboards" },
+-    { key: "landing", label: "Landing Pages" },
+-  ];
++  const filters = FILTER_KEYS.map((key) => ({
++    key,
++    label: t.projects.filters[key],
++  }));
+ 
+   return (
+     <section className="section projects" id="projects">
+       <div className="container">
+-        <div className="section-label reveal">02 — Projects</div>
++        <div className="section-label reveal">{t.projects.label}</div>
+         <h2 className="section-title reveal">
+-          Selected
++          {t.projects.title1}
+           <br />
+-          <span className="accent">Work.</span>
++          <span className="accent">{t.projects.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          Client websites first — Saudi corporate and industrial work,
+-          exhibitions and ongoing client projects — followed by personal
+-          projects and demos
+-        </p>
++        <p className="section-sub reveal">{t.projects.sub}</p>
+ 
+         <div className="project-filters reveal">
+           {filters.map((f) => (
+@@ -757,14 +772,34 @@ export default function Projects() {
+         </div>
+ 
+         <div className="projects-featured" id="projectsGrid">
+-          {visibleProjects.map((project, i) => (
+-            <ProjectCard
+-              key={project.num}
+-              {...project}
+-              num={String(i + 1).padStart(2, "0")}
+-              reverse={i % 2 === 1}
+-            />
+-          ))}
++          {visibleProjects.map((project, i) => {
++            // Arabic text for this project (falls back to the English fields)
++            const tr = t.projectsText[project.num];
++            return (
++              <ProjectCard
++                key={project.num}
++                {...project}
++                countryBadge={tr?.countryBadge ?? project.countryBadge}
++                typeBadge={tr?.typeBadge ?? project.typeBadge}
++                roleBadge={tr?.roleBadge ?? project.roleBadge}
++                title={
++                  tr?.title ? (
++                    <>
++                      {tr.title[0]}
++                      <br />
++                      {tr.title[1]}
++                    </>
++                  ) : (
++                    project.title
++                  )
++                }
++                desc={tr?.desc ?? project.desc}
++                features={tr?.features ?? project.features}
++                num={String(i + 1).padStart(2, "0")}
++                reverse={i % 2 === 1}
++              />
++            );
++          })}
+         </div>
+ 
+         {remaining > 0 && (
+@@ -774,10 +809,9 @@ export default function Projects() {
+               className="load-more-btn"
+               onClick={handleLoadMore}
+             >
+-              Load More Projects
++              {t.projects.loadMore}
+               <span className="load-more-count">
+-                View {countToShow} more{" "}
+-                {countToShow === 1 ? "project" : "projects"}
++                {t.projects.loadMoreCount(countToShow)}
+               </span>
+               <span className="load-more-arrow">↓</span>
+             </button>
+@@ -785,16 +819,13 @@ export default function Projects() {
+         )}
+ 
+         <div className="projects-view-all reveal">
+-          <p className="pva-note">
+-            Want something similar for your company? Send me your website or
+-            your services and I'll tell you what I would structure first.
+-          </p>
++          <p className="pva-note">{t.projects.viewAllNote}</p>
+           <a
+             href="#contact"
+             className="btn btn-outline"
+             onClick={(e) => handleAnchorClick(e, "#contact")}
+           >
+-            Discuss Your Project →
++            {t.projects.viewAllButton}
+           </a>
+         </div>
+       </div>
+diff --git a/src/app/components/Services.tsx b/src/app/components/Services.tsx
+index 902069f..ae73067 100644
+--- a/src/app/components/Services.tsx
++++ b/src/app/components/Services.tsx
+@@ -1,66 +1,34 @@
++"use client";
++
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function Services() {
++  const t = useT();
+   return (
+     <section className="section services" id="services">
+       <div className="container">
+-        <div className="section-label reveal">01 — Services</div>
++        <div className="section-label reveal">{t.services.label}</div>
+         <h2 className="section-title reveal">
+-          What I Can Build
++          {t.services.title1}
+           <br />
+-          <span className="accent">For Your Business</span>
++          <span className="accent">{t.services.title2}</span>
+         </h2>
+-        <p className="section-sub reveal">
+-          Websites that present your company clearly — built, tested and delivered
+-          from start to launch
+-        </p>
++        <p className="section-sub reveal">{t.services.sub}</p>
+         <div className="services-grid">
+-          <div className="service-card reveal">
+-            <div className="service-icon">🏢</div>
+-            <h3>Business Websites</h3>
+-            <p>
+-              Professional websites that explain your services, products and projects clearly, so customers understand your company and contact you with confidence. Clean, fast, and mobile-friendly.
+-            </p>
+-            <div className="service-highlight primary">Core Service</div>
+-          </div>
+-          <div className="service-card reveal">
+-            <div className="service-icon">🔄</div>
+-            <h3>Website Redesign &amp; Performance</h3>
+-            <p>
+-              Have a website that feels outdated or unclear? I restructure the content, improve the mobile experience and speed, and make the site match the real size of your company. Includes updates, maintenance and ongoing improvements.
+-            </p>
+-            <div className="service-highlight primary">Core Service</div>
+-          </div>
+-          <div className="service-card reveal">
+-            <div className="service-icon">🌐</div>
+-            <h3>WordPress Websites</h3>
+-            <p>
+-              Professional, easy-to-manage WordPress websites — so your team can update content without needing a developer every time.
+-            </p>
+-            <div className="service-highlight primary">Core Service</div>
+-          </div>
+-          <div className="service-card reveal">
+-            <div className="service-icon">🎯</div>
+-            <h3>Landing Pages</h3>
+-            <p>
+-              Landing pages for products, services and campaigns — designed to turn visitors into enquiries.
+-            </p>
+-            <div className="service-highlight secondary">Also Available</div>
+-          </div>
+-          <div className="service-card reveal">
+-            <div className="service-icon">🛒</div>
+-            <h3>E-Commerce Platforms</h3>
+-            <p>
+-              Online stores with product management, cart, checkout and a smooth customer experience.
+-            </p>
+-            <div className="service-highlight secondary">Also Available</div>
+-          </div>
+-          <div className="service-card reveal">
+-            <div className="service-icon">📊</div>
+-            <h3>Dashboards &amp; Business Systems</h3>
+-            <p>
+-              Custom dashboards, admin panels and internal business tools to streamline your operations.
+-            </p>
+-            <div className="service-highlight secondary">Also Available</div>
+-          </div>
++          {t.services.items.map((item) => (
++            <div className="service-card reveal" key={item.title}>
++              <div className="service-icon">{item.icon}</div>
++              <h3>{item.title}</h3>
++              <p>{item.desc}</p>
++              <div
++                className={`service-highlight ${
++                  item.core ? "primary" : "secondary"
++                }`}
++              >
++                {item.core ? t.services.core : t.services.also}
++              </div>
++            </div>
++          ))}
+         </div>
+       </div>
+     </section>
+diff --git a/src/app/components/Testimonials.tsx b/src/app/components/Testimonials.tsx
+new file mode 100644
+index 0000000..12079ff
+--- /dev/null
++++ b/src/app/components/Testimonials.tsx
+@@ -0,0 +1,87 @@
++"use client";
++
++import { useLang } from "../i18n/LanguageProvider";
++import { showingSamples, visibleTestimonials, type Testimonial } from "../data/testimonials";
++
++const SHOW_SAMPLES = showingSamples;
++const items: Testimonial[] = visibleTestimonials;
++
++function initials(name: string) {
++  return name
++    .trim()
++    .split(/\s+/)
++    .slice(0, 2)
++    .map((w) => Array.from(w)[0] ?? "")
++    .join("");
++}
++
++export default function Testimonials() {
++  const { t, lang } = useLang();
++
++  // No real reviews yet → hide the whole section in production.
++  if (items.length === 0) return null;
++
++  return (
++    <section className="section testimonials" id="testimonials">
++      <div className="container">
++        <div className="section-label reveal">{t.testimonials.label}</div>
++        <h2 className="section-title reveal">
++          {t.testimonials.title1}
++          <br />
++          <span className="accent">{t.testimonials.title2}</span>
++        </h2>
++        <p className="section-sub reveal">{t.testimonials.sub}</p>
++
++        <div className="testimonials-grid">
++          {items.map((item, i) => {
++            // Prefer the visitor's language, fall back to whichever the client gave.
++            const quoteLang: "en" | "ar" = item.quote[lang]
++              ? lang
++              : item.quote.en
++              ? "en"
++              : "ar";
++            const quote = item.quote[quoteLang] ?? "";
++            const role = item.role[lang] ?? item.role.en ?? item.role.ar ?? "";
++
++            return (
++              <figure className="testimonial-card reveal" key={i}>
++                {SHOW_SAMPLES && (
++                  <span className="testimonial-sample">{t.testimonials.sample}</span>
++                )}
++                <div className="testimonial-mark" aria-hidden="true">
++                  &ldquo;
++                </div>
++                <blockquote
++                  className="testimonial-quote"
++                  lang={quoteLang}
++                  dir={quoteLang === "ar" ? "rtl" : "ltr"}
++                >
++                  {quote}
++                </blockquote>
++                <figcaption className="testimonial-author">
++                  <div className="testimonial-avatar" aria-hidden="true">
++                    {initials(item.name)}
++                  </div>
++                  <div className="testimonial-meta">
++                    <strong>{item.name}</strong>
++                    <span>{[role, item.company].filter(Boolean).join(" · ")}</span>
++                  </div>
++                </figcaption>
++                {item.href && (
++                  <a
++                    href={item.href}
++                    target="_blank"
++                    rel="noopener noreferrer"
++                    className="testimonial-link"
++                  >
++                    {t.testimonials.visit}
++                  </a>
++                )}
++              </figure>
++            );
++          })}
++        </div>
++      </div>
++    </section>
++  );
++}
+diff --git a/src/app/components/TrustBar.tsx b/src/app/components/TrustBar.tsx
+index 4304ce4..5db5d75 100644
+--- a/src/app/components/TrustBar.tsx
++++ b/src/app/components/TrustBar.tsx
+@@ -1,4 +1,9 @@
++"use client";
++
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function TrustBar() {
++  const t = useT();
+   return (
+     <section className="trust-bar">
+       <div className="container">
+@@ -7,24 +12,24 @@ export default function TrustBar() {
+             <div className="trust-num">
+               15<span className="accent">+</span>
+             </div>
+-            <div className="trust-label">Projects Delivered</div>
++            <div className="trust-label">{t.trust.projects}</div>
+           </div>
+           <div className="trust-divider"></div>
+           <div className="trust-stat reveal">
+             <div className="trust-num">
+               2<span className="accent">+</span>
+             </div>
+-            <div className="trust-label">Years Experience</div>
++            <div className="trust-label">{t.trust.years}</div>
+           </div>
+           <div className="trust-divider"></div>
+           <div className="trust-stat reveal">
+             <div className="trust-num">🇪🇬 🇸🇦</div>
+-            <div className="trust-label">Egypt &amp; Saudi Arabia</div>
++            <div className="trust-label">{t.trust.markets}</div>
+           </div>
+           <div className="trust-divider"></div>
+           <div className="trust-stat reveal">
+-            <div className="trust-num trust-num-sm">Corporate Websites</div>
+-            <div className="trust-label">Contracting · Industrial · Exhibitions</div>
++            <div className="trust-num trust-num-sm">{t.trust.focus}</div>
++            <div className="trust-label">{t.trust.focusLabel}</div>
+           </div>
+         </div>
+       </div>
+diff --git a/src/app/components/WhySection.tsx b/src/app/components/WhySection.tsx
+index 7d5997e..0f9a6aa 100644
+--- a/src/app/components/WhySection.tsx
++++ b/src/app/components/WhySection.tsx
+@@ -1,66 +1,27 @@
++"use client";
++
++import { sectionNo } from "../data/testimonials";
++import { useT } from "../i18n/LanguageProvider";
++
+ export default function WhySection() {
++  const t = useT();
+   return (
+     <section className="section why-section" id="why">
+       <div className="container">
+-        <div className="section-label reveal">03 — Why Work With Me</div>
++        <div className="section-label reveal">{sectionNo(4)} — {t.why.label}</div>
+         <h2 className="section-title reveal">
+-          What You Get
++          {t.why.title1}
+           <br />
+-          <span className="accent">When We Work Together</span>
++          <span className="accent">{t.why.title2}</span>
+         </h2>
+         <div className="why-grid">
+-          <div className="why-card reveal">
+-            <div className="why-icon">🏢</div>
+-            <h3>Real Client Experience</h3>
+-            <p>
+-              Experience delivering real websites and systems for actual
+-              businesses — not just personal or academic projects. Real deadlines and real feedback.
+-            </p>
+-          </div>
+-          <div className="why-card reveal">
+-            <div className="why-icon">🌍</div>
+-            <h3>Egypt &amp; Saudi Experience</h3>
+-            <p>
+-              Experience working with a Saudi contracting and industrial group and with businesses across Egypt — understanding the market, expectations, and how to
+-              communicate effectively with local businesses.
+-            </p>
+-          </div>
+-          <div className="why-card reveal">
+-            <div className="why-icon">🎯</div>
+-            <h3>Business-First Approach</h3>
+-            <p>
+-              I focus on what the website needs to achieve for your business —
+-              not just how it looks technically. Every decision is made with
+-              your business goals in mind.
+-            </p>
+-          </div>
+-          <div className="why-card reveal">
+-            <div className="why-icon">🚀</div>
+-            <h3>Full-Cycle Delivery</h3>
+-            <p>
+-              From the first conversation through planning, development, and
+-              launch — I handle the full process, so you don't have to
+-              coordinate between multiple people.
+-            </p>
+-          </div>
+-          <div className="why-card reveal">
+-            <div className="why-icon">💬</div>
+-            <h3>Direct Communication</h3>
+-            <p>
+-              You communicate directly with the person building your project —
+-              no account managers, no middlemen. Faster decisions, clearer
+-              feedback, better results.
+-            </p>
+-          </div>
+-          <div className="why-card reveal">
+-            <div className="why-icon">✅</div>
+-            <h3>Production-Ready Delivery</h3>
+-            <p>
+-              Websites and systems built to be used in real business
+-              environments — not prototypes or demos. Fast, secure, tested, and
+-              ready for your real customers.
+-            </p>
+-          </div>
++          {t.why.items.map((item) => (
++            <div className="why-card reveal" key={item.title}>
++              <div className="why-icon">{item.icon}</div>
++              <h3>{item.title}</h3>
++              <p>{item.desc}</p>
++            </div>
++          ))}
+         </div>
+       </div>
+     </section>
+diff --git a/src/app/data/testimonials.ts b/src/app/data/testimonials.ts
+new file mode 100644
+index 0000000..7a57701
+--- /dev/null
++++ b/src/app/data/testimonials.ts
+@@ -0,0 +1,81 @@
++export type Testimonial = {
++  /** Client's name, e.g. "Ahmed Al-Faraj" */
++  name: string;
++  /** Job title, in whichever languages you have */
++  role: { en?: string; ar?: string };
++  /** Company name */
++  company: string;
++  /**
++   * The client's own words. Fill in the language(s) you actually have —
++   * if only one is filled, it is shown in both versions of the site
++   * (with the right text direction). Do NOT translate or polish it
++   * without the client's approval.
++   */
++  quote: { en?: string; ar?: string };
++  /** Optional: link to the website you built for them */
++  href?: string;
++};
++
++/**
++ * ✅ ADD REAL CLIENT REVIEWS HERE (with the client's permission).
++ *
++ * While this list is empty:
++ *   - in production (Vercel) the "Client Feedback" section is hidden,
++ *   - in `npm run dev` it shows clearly-marked SAMPLE cards so you can see the design.
++ *
++ * Example:
++ *   {
++ *     name: "Client Name",
++ *     role: { en: "Marketing Manager", ar: "مدير التسويق" },
++ *     company: "Company Name",
++ *     quote: { ar: "…كلام العميل الحقيقي هنا…" },
++ *     href: "https://client-website.com",
++ *   },
++ */
++export const testimonials: Testimonial[] = [];
++
++/** Dev-only placeholders – never rendered in production. */
++export const sampleTestimonials: Testimonial[] = [
++  {
++    name: "Client Name",
++    role: { en: "Job Title", ar: "المسمى الوظيفي" },
++    company: "Company",
++    quote: {
++      en: "Write the client's real words here — what they needed, how the work went, and what changed for their business.",
++      ar: "اكتب هنا كلام العميل الحقيقي — ماذا كان يحتاج، وكيف سار العمل، وما الذي تغيّر في عمله.",
++    },
++  },
++  {
++    name: "Client Name",
++    role: { en: "Job Title", ar: "المسمى الوظيفي" },
++    company: "Company",
++    quote: {
++      en: "Write the client's real words here — what they needed, how the work went, and what changed for their business.",
++      ar: "اكتب هنا كلام العميل الحقيقي — ماذا كان يحتاج، وكيف سار العمل، وما الذي تغيّر في عمله.",
++    },
++  },
++  {
++    name: "Client Name",
++    role: { en: "Job Title", ar: "المسمى الوظيفي" },
++    company: "Company",
++    quote: {
++      en: "Write the client's real words here — what they needed, how the work went, and what changed for their business.",
++      ar: "اكتب هنا كلام العميل الحقيقي — ماذا كان يحتاج، وكيف سار العمل، وما الذي تغيّر في عمله.",
++    },
++  },
++];
++
++/** True only in `npm run dev` while the list above is empty. */
++export const showingSamples =
++  testimonials.length === 0 && process.env.NODE_ENV !== "production";
++
++/** What the section actually renders (empty → section hidden). */
++export const visibleTestimonials: Testimonial[] = testimonials.length
++  ? testimonials
++  : showingSamples
++  ? sampleTestimonials
++  : [];
++
++/** Section label number; skips 03 automatically while the section is hidden. */
++export const sectionNo = (n: number) =>
++  String(visibleTestimonials.length ? n : n - 1).padStart(2, "0");
+diff --git a/src/app/globals.css b/src/app/globals.css
+index 3d711a3..4022236 100644
+--- a/src/app/globals.css
++++ b/src/app/globals.css
+@@ -1885,3 +1885,247 @@ body:has(button:hover) .cursor-follower {
+   .cs-grid, .cs-sites { grid-template-columns: 1fr; }
+   .cs-cta { flex-direction: column; align-items: flex-start; }
+ }
++
++/* ============================================================
++   Language toggle (navbar)
++   ============================================================ */
++.lang-toggle {
++  display: inline-flex;
++  align-items: center;
++  justify-content: center;
++  height: 36px;
++  padding: 0 14px;
++  border-radius: 999px;
++  border: 1px solid var(--border);
++  background: var(--surface);
++  color: var(--text-2);
++  font-family: "Cairo", var(--font-body), sans-serif;
++  font-size: 0.85rem;
++  font-weight: 600;
++  line-height: 1;
++  cursor: pointer;
++  transition: color var(--transition), border-color var(--transition);
++}
++.lang-toggle:hover {
++  color: var(--accent);
++  border-color: var(--border-hover);
++}
++
++/* ============================================================
++   Testimonials / Client feedback
++   ============================================================ */
++.testimonials {
++  background: var(--bg);
++  border-top: 1px solid var(--border);
++}
++.testimonials-grid {
++  display: grid;
++  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
++  gap: 24px;
++  margin-top: 48px;
++}
++.testimonial-card {
++  position: relative;
++  display: flex;
++  flex-direction: column;
++  gap: 18px;
++  margin: 0;
++  padding: 28px;
++  background: var(--bg-card);
++  border: 1px solid var(--border);
++  border-radius: var(--radius-lg);
++  transition: border-color var(--transition), transform var(--transition);
++}
++.testimonial-card:hover {
++  border-color: var(--border-hover);
++  transform: translateY(-4px);
++}
++.testimonial-mark {
++  font-family: Georgia, serif;
++  font-size: 3.5rem;
++  line-height: 0.6;
++  height: 24px;
++  color: var(--accent);
++  opacity: 0.5;
++}
++.testimonial-quote {
++  margin: 0;
++  flex: 1;
++  color: var(--text);
++  font-size: 0.97rem;
++  line-height: 1.8;
++}
++.testimonial-author {
++  display: flex;
++  align-items: center;
++  gap: 14px;
++  padding-top: 18px;
++  border-top: 1px solid var(--border);
++}
++.testimonial-avatar {
++  flex-shrink: 0;
++  width: 44px;
++  height: 44px;
++  border-radius: 50%;
++  display: flex;
++  align-items: center;
++  justify-content: center;
++  background: var(--accent-dim);
++  border: 1px solid var(--border-hover);
++  color: var(--accent);
++  font-weight: 700;
++  font-size: 0.9rem;
++  text-transform: uppercase;
++}
++.testimonial-meta {
++  display: flex;
++  flex-direction: column;
++  gap: 2px;
++  min-width: 0;
++}
++.testimonial-meta strong {
++  font-size: 0.95rem;
++}
++.testimonial-meta span {
++  color: var(--text-2);
++  font-size: 0.82rem;
++}
++.testimonial-link {
++  align-self: flex-start;
++  color: var(--accent);
++  font-size: 0.85rem;
++  font-weight: 600;
++  text-decoration: none;
++}
++.testimonial-link:hover {
++  text-decoration: underline;
++}
++/* shown only in `npm run dev` while no real reviews exist */
++.testimonial-sample {
++  align-self: flex-start;
++  padding: 3px 10px;
++  border-radius: 999px;
++  background: rgba(240, 160, 74, 0.12);
++  border: 1px solid rgba(240, 160, 74, 0.3);
++  color: #f0a04a;
++  font-size: 0.72rem;
++  font-weight: 600;
++}
++
++/* ============================================================
++   Arabic  –  html[lang="ar"]  (font + typography)
++   ============================================================ */
++html[lang="ar"] {
++  --font-body: "Cairo", "Outfit", system-ui, sans-serif;
++  /* the "mono" labels carry Arabic text here, and Space Mono has no Arabic glyphs */
++  --font-mono: "Cairo", "Space Mono", monospace;
++}
++/* …but real code and Latin tech strings stay monospaced */
++html[lang="ar"] .nav-logo,
++html[lang="ar"] .footer-logo,
++html[lang="ar"] .code-filename,
++html[lang="ar"] .code-body code,
++html[lang="ar"] .about-tech-line,
++html[lang="ar"] .project-tech-line {
++  font-family: "Space Mono", monospace;
++}
++html[lang="ar"] .deployment-badge {
++  font-family: var(--font-body);
++}
++/* letter-spacing breaks the joining of Arabic letters */
++html[lang="ar"] *,
++html[lang="ar"] *::before,
++html[lang="ar"] *::after {
++  letter-spacing: 0 !important;
++  text-transform: none !important;
++}
++/* Arabic glyphs are taller – give headings room so nothing is clipped */
++html[lang="ar"] .hero-name {
++  line-height: 1.3;
++}
++html[lang="ar"] .section-title,
++html[lang="ar"] .final-cta-heading,
++html[lang="ar"] .project-title {
++  line-height: 1.4;
++}
++html[lang="ar"] .faq-item.open .faq-answer {
++  max-height: 640px;
++}
++
++/* ============================================================
++   RTL  –  html[dir="rtl"]  (mirror everything that was left/right)
++   ============================================================ */
++html[dir="rtl"] .nav-links a::after {
++  left: auto;
++  right: 0;
++}
++html[dir="rtl"] .service-card::after,
++html[dir="rtl"] .why-card::before {
++  transform-origin: right;
++}
++html[dir="rtl"] .process-steps::before {
++  left: auto;
++  right: 40px;
++}
++html[dir="rtl"] .faq-question {
++  text-align: right;
++}
++html[dir="rtl"] .cs-list li {
++  padding-left: 0;
++  padding-right: 18px;
++}
++html[dir="rtl"] .cs-list li::before {
++  content: "←";
++  left: auto;
++  right: 0;
++}
++html[dir="rtl"] .btn:hover .btn-arrow {
++  transform: translateX(-4px);
++}
++html[dir="rtl"] .code-filename {
++  margin-left: 0;
++  margin-right: 8px;
++}
++/* project cards: the .reverse trick used direction:rtl – swap it for RTL pages */
++html[dir="rtl"] .project-card-inner {
++  direction: rtl;
++}
++html[dir="rtl"] .project-card-inner.reverse {
++  direction: ltr;
++}
++html[dir="rtl"] .project-card-inner > * {
++  direction: rtl;
++}
++/* Latin-only blocks keep their natural left-to-right flow */
++html[dir="rtl"] .code-card,
++html[dir="rtl"] .code-body {
++  direction: ltr;
++  text-align: left;
++}
++html[dir="rtl"] .about-tech-line,
++html[dir="rtl"] .project-tech-line {
++  direction: ltr;
++  text-align: right;
++}
++html[dir="rtl"] .trust-num {
++  direction: ltr;
++}
++/* email / phone are typed left-to-right but should still line up with the form */
++html[dir="rtl"] .form-group input[type="email"],
++html[dir="rtl"] .form-group input[type="tel"] {
++  text-align: right;
++}
++html[dir="rtl"] .form-group select {
++  background-position: left 12px center;
++  padding-left: 40px;
++}
++html[dir="rtl"] .wa-float {
++  right: auto;
++  left: 28px;
++}
++@media (max-width: 768px) {
++  html[dir="rtl"] .wa-float {
++    right: auto;
++    left: 16px;
++  }
++}
+diff --git a/src/app/i18n/LanguageProvider.tsx b/src/app/i18n/LanguageProvider.tsx
+new file mode 100644
+index 0000000..8e4bb0a
+--- /dev/null
++++ b/src/app/i18n/LanguageProvider.tsx
+@@ -0,0 +1,102 @@
++"use client";
++
++import {
++  createContext,
++  useCallback,
++  useContext,
++  useEffect,
++  useMemo,
++  useSyncExternalStore,
++} from "react";
++import { translations, type Dict, type Lang } from "./translations";
++
++const STORAGE_KEY = "lang";
++
++type Ctx = {
++  lang: Lang;
++  dir: "ltr" | "rtl";
++  t: Dict;
++  setLang: (lang: Lang) => void;
++  toggleLang: () => void;
++};
++
++const LanguageContext = createContext<Ctx | null>(null);
++
++const listeners = new Set<() => void>();
++
++function readLang(): Lang {
++  try {
++    // 1) ?lang=ar|en in the URL (handy for sharing an Arabic link with a client)
++    const fromUrl = new URLSearchParams(window.location.search).get("lang");
++    if (fromUrl === "ar" || fromUrl === "en") return fromUrl;
++    // 2) the visitor's previous choice
++    return window.localStorage.getItem(STORAGE_KEY) === "ar" ? "ar" : "en";
++  } catch {
++    return "en";
++  }
++}
++
++function subscribe(cb: () => void) {
++  listeners.add(cb);
++  window.addEventListener("storage", cb);
++  return () => {
++    listeners.delete(cb);
++    window.removeEventListener("storage", cb);
++  };
++}
++
++// Server (and first hydration pass) always renders English; the client then
++// switches to the saved language without a hydration mismatch.
++const getServerSnapshot = (): Lang => "en";
++
++export function LanguageProvider({ children }: { children: React.ReactNode }) {
++  const lang = useSyncExternalStore(subscribe, readLang, getServerSnapshot);
++  const dir = lang === "ar" ? "rtl" : "ltr";
++
++  const setLang = useCallback((next: Lang) => {
++    try {
++      window.localStorage.setItem(STORAGE_KEY, next);
++      // keep a shared ?lang= link in sync so it doesn't override the choice
++      const url = new URL(window.location.href);
++      if (url.searchParams.has("lang")) {
++        url.searchParams.set("lang", next);
++        window.history.replaceState(null, "", url);
++      }
++    } catch {
++      /* storage can be blocked (private mode) – the switch still works for this visit */
++    }
++    listeners.forEach((fn) => fn());
++  }, []);
++
++  const toggleLang = useCallback(
++    () => setLang(lang === "ar" ? "en" : "ar"),
++    [lang, setLang]
++  );
++
++  // Reflect the language on <html> so CSS ([dir="rtl"], [lang="ar"]) can react.
++  useEffect(() => {
++    const root = document.documentElement;
++    root.lang = lang;
++    root.dir = dir;
++  }, [lang, dir]);
++
++  const value = useMemo<Ctx>(
++    () => ({ lang, dir, t: translations[lang], setLang, toggleLang }),
++    [lang, dir, setLang, toggleLang]
++  );
++
++  return (
++    <LanguageContext.Provider value={value}>{children}</LanguageContext.Provider>
++  );
++}
++
++export function useLang(): Ctx {
++  const ctx = useContext(LanguageContext);
++  if (!ctx) throw new Error("useLang must be used inside <LanguageProvider>");
++  return ctx;
++}
++
++/** Shortcut: just the strings for the current language. */
++export function useT(): Dict {
++  return useLang().t;
++}
+diff --git a/src/app/i18n/translations.ts b/src/app/i18n/translations.ts
+new file mode 100644
+index 0000000..9bfaf02
+--- /dev/null
++++ b/src/app/i18n/translations.ts
+@@ -0,0 +1,970 @@
++export type Lang = "en" | "ar";
++
++export type ProjectText = {
++  countryBadge?: string;
++  typeBadge: string;
++  roleBadge: string;
++  /** Two lines; omit to keep the original (brand-name) title */
++  title?: [string, string];
++  desc: string;
++  features: string[];
++};
++
++/* ------------------------------------------------------------------ */
++/*  English (source of truth – Arabic below must have the same shape)  */
++/* ------------------------------------------------------------------ */
++const en = {
++  nav: {
++    services: "Services",
++    caseStudy: "Case Study",
++    projects: "Projects",
++    about: "About",
++    contact: "Contact",
++    cta: "Start a Project →",
++    switchLabel: "العربية",
++    switchAria: "التبديل إلى اللغة العربية",
++    menu: "Menu",
++  },
++
++  hero: {
++    tag: "Available for New Projects",
++    name1: "Mazen",
++    name2: "Mostafa",
++    phrases: [
++      "Business Websites",
++      "Corporate & Industrial Websites",
++      "Website Redesign",
++      "WordPress Websites",
++      "Next.js Websites",
++    ],
++    descBefore: "I build websites that make businesses ",
++    descStrong: "easier to understand, trust, and engage with online",
++    descAfter:
++      ". Corporate, industrial and contracting websites for companies in Saudi Arabia and Egypt — clear, fast, and aligned with your business.",
++    ctaCaseStudy: "See the Al Faraj Case Study",
++    ctaReview: "Get a Free Website Review",
++    whatsapp: "WhatsApp",
++    waReview: "Hello Mazen, I'd like a quick review of my company website: ",
++    badges: [
++      "🌍 Egypt & Saudi Arabia",
++      "🏢 Corporate Websites",
++      "🏗️ Industrial & Contracting",
++      "⚡ WordPress & Next.js",
++    ],
++    scroll: "scroll",
++  },
++
++  trust: {
++    projects: "Projects Delivered",
++    years: "Years Experience",
++    markets: "Egypt & Saudi Arabia",
++    focus: "Corporate Websites",
++    focusLabel: "Contracting · Industrial · Exhibitions",
++  },
++
++  caseStudy: {
++    label: "Case Study",
++    title1: "Al Faraj Group",
++    title2: "3 Websites for a Saudi Group.",
++    sub: "Contracting · MEP · Industrial — Saudi Arabia",
++    challengeLabel: "The Challenge",
++    challenge:
++      "A Saudi group operating across contracting, engineering, manufacturing and MEP needed each of its companies to have a clear, professional digital presence that explains its services and capabilities quickly.",
++    didLabel: "What I Did",
++    did: "I handled each website end to end: understanding the business, organizing services and content, UI/UX design, development, responsive implementation, performance, SEO basics and deployment.",
++    improvementsLabel: "Key Improvements",
++    improvements: [
++      "Services and sectors organized in a clear structure",
++      "Stronger presentation of services and projects",
++      "Responsive, mobile-friendly experience",
++      "Performance optimization and faster loading",
++      "SEO basics",
++    ],
++    resultLabel: "Result",
++    result:
++      "Delivered three websites for the group — Al Faraj Group, AAFCE and Eastern Petra. A fourth website (Performance Oasis) is currently in progress.",
++    sites: {
++      aafce: "Construction & MEP contractor",
++      petra: "Company website",
++      group: "Group corporate website",
++    },
++    liveSite: "Live Site →",
++    ctaText:
++      "Have a company with many services or projects? Send me your website and I'll tell you how I would structure it.",
++    ctaButton: "Get a Similar Structure →",
++    waStructure:
++      "Hello Mazen, I'd like a similar structure for my company. My website: ",
++  },
++
++  services: {
++    label: "01 — Services",
++    title1: "What I Can Build",
++    title2: "For Your Business",
++    sub: "Websites that present your company clearly — built, tested and delivered from start to launch",
++    core: "Core Service",
++    also: "Also Available",
++    items: [
++      {
++        icon: "🏢",
++        title: "Business Websites",
++        desc: "Professional websites that explain your services, products and projects clearly, so customers understand your company and contact you with confidence. Clean, fast, and mobile-friendly.",
++        core: true,
++      },
++      {
++        icon: "🔄",
++        title: "Website Redesign & Performance",
++        desc: "Have a website that feels outdated or unclear? I restructure the content, improve the mobile experience and speed, and make the site match the real size of your company. Includes updates, maintenance and ongoing improvements.",
++        core: true,
++      },
++      {
++        icon: "🌐",
++        title: "WordPress Websites",
++        desc: "Professional, easy-to-manage WordPress websites — so your team can update content without needing a developer every time.",
++        core: true,
++      },
++      {
++        icon: "🎯",
++        title: "Landing Pages",
++        desc: "Landing pages for products, services and campaigns — designed to turn visitors into enquiries.",
++        core: false,
++      },
++      {
++        icon: "🛒",
++        title: "E-Commerce Platforms",
++        desc: "Online stores with product management, cart, checkout and a smooth customer experience.",
++        core: false,
++      },
++      {
++        icon: "📊",
++        title: "Dashboards & Business Systems",
++        desc: "Custom dashboards, admin panels and internal business tools to streamline your operations.",
++        core: false,
++      },
++    ],
++  },
++
++  projects: {
++    label: "02 — Projects",
++    title1: "Selected",
++    title2: "Work.",
++    sub: "Client websites first — Saudi corporate and industrial work, exhibitions and ongoing client projects — followed by personal projects and demos",
++    filters: {
++      all: "All",
++      saudi: "🇸🇦 Saudi Arabia",
++      egypt: "🇪🇬 Egypt",
++      ecommerce: "E-Commerce",
++      website: "Websites",
++      dashboard: "Dashboards",
++      landing: "Landing Pages",
++    } as Record<string, string>,
++    loadMore: "Load More Projects",
++    loadMoreCount: (n: number) => `View ${n} more ${n === 1 ? "project" : "projects"}`,
++    viewAllNote:
++      "Want something similar for your company? Send me your website or your services and I'll tell you what I would structure first.",
++    viewAllButton: "Discuss Your Project →",
++    liveSite: "Live Site →",
++    liveDemo: "Live Demo →",
++    github: "GitHub",
++    githubArrow: "GitHub →",
++    demoSoon: "🚧 Demo link coming soon",
++  },
++  /** Arabic overrides live below; English uses the text defined in Projects.tsx */
++  projectsText: {} as Record<string, ProjectText>,
++
++  testimonials: {
++    label: "03 — Client Feedback",
++    title1: "What Clients Say",
++    title2: "About Working With Me",
++    sub: "Feedback from the companies I've built websites for.",
++    visit: "Visit site →",
++    sample: "SAMPLE — replace with a real review",
++  },
++
++  why: {
++    label: "Why Work With Me",
++    title1: "What You Get",
++    title2: "When We Work Together",
++    items: [
++      {
++        icon: "🏢",
++        title: "Real Client Experience",
++        desc: "Experience delivering real websites and systems for actual businesses — not just personal or academic projects. Real deadlines and real feedback.",
++      },
++      {
++        icon: "🌍",
++        title: "Egypt & Saudi Experience",
++        desc: "Experience working with a Saudi contracting and industrial group and with businesses across Egypt — understanding the market, expectations, and how to communicate effectively with local businesses.",
++      },
++      {
++        icon: "🎯",
++        title: "Business-First Approach",
++        desc: "I focus on what the website needs to achieve for your business — not just how it looks technically. Every decision is made with your business goals in mind.",
++      },
++      {
++        icon: "🚀",
++        title: "Full-Cycle Delivery",
++        desc: "From the first conversation through planning, development, and launch — I handle the full process, so you don't have to coordinate between multiple people.",
++      },
++      {
++        icon: "💬",
++        title: "Direct Communication",
++        desc: "You communicate directly with the person building your project — no account managers, no middlemen. Faster decisions, clearer feedback, better results.",
++      },
++      {
++        icon: "✅",
++        title: "Production-Ready Delivery",
++        desc: "Websites and systems built to be used in real business environments — not prototypes or demos. Fast, secure, tested, and ready for your real customers.",
++      },
++    ],
++  },
++
++  process: {
++    label: "How I Work",
++    title1: "A Clear Process",
++    title2: "From Start to Launch",
++    sub: "Simple, transparent, and focused on getting your project done right",
++    steps: [
++      {
++        title: "Discovery",
++        desc: "We start by understanding your business, your goals, your audience, and exactly what you need from the project. No assumptions — just clear requirements.",
++      },
++      {
++        title: "Proposal & Timeline",
++        desc: "I define the scope of work, provide a clear cost estimate, and set a realistic delivery timeline — so you know exactly what to expect and when.",
++      },
++      {
++        title: "Design & Development",
++        desc: "I build your website or system and share progress throughout the project — you're always in the loop and can provide feedback as we go.",
++      },
++      {
++        title: "Review & Revisions",
++        desc: "You review the work, and requested changes are implemented. Your satisfaction matters — we don't move to launch until you're happy with the result.",
++      },
++      {
++        title: "Launch & Handover",
++        desc: "We launch the project and I hand over everything you need — files, access, and guidance on managing your new website or system going forward.",
++      },
++    ],
++  },
++
++  about: {
++    label: "About",
++    title1: "Building websites",
++    title2: "for real businesses.",
++    p1Before: "I'm ",
++    p1Name: "Mazen Mostafa",
++    p1After:
++      ", a web developer based in Egypt. I help companies turn their services, products and expertise into clear, professional websites — especially corporate, industrial and contracting companies — using WordPress and modern frameworks like Next.js.",
++    p2: "I currently work as a Web Developer at Anzemah, a web development company serving regional clients, alongside my freelance work. I've built corporate websites for a Saudi contracting and industrial group (AAFCE, Eastern Petra and Al Faraj Group), and worked on exhibition, education and business websites for clients in Egypt, Saudi Arabia and abroad.",
++    p3: "My approach is simple: understand the business first, organize its services and content clearly, build it properly, and deliver it on time. I focus on outcomes — not just on writing code.",
++    badgeTitle: "Anzemah — Web Development",
++    badgeSub: "Web Developer · Also Freelance",
++  },
++
++  faq: {
++    label: "FAQ",
++    title1: "Common ",
++    title2: "Questions",
++    sub: "Everything you need to know before we start working together",
++    items: [
++      {
++        question: "What types of businesses do you work with?",
++        answer:
++          "I've worked with a Saudi contracting and industrial group, exhibition organizers, an international business school, and companies across Egypt. Any established business that needs a clear, professional website is a good fit.",
++      },
++      {
++        question: "How long does a website take to build?",
++        answer:
++          "It depends on the complexity. A simple landing page can be ready in 3–7 days. A business website typically takes 2–4 weeks. An e-commerce store or business system can take 4–8 weeks or more. You'll get a clear timeline in my proposal before we start. Timelines also depend on how quickly I receive your content and feedback.",
++      },
++      {
++        question: "How much does a website cost?",
++        answer:
++          "Pricing depends on the number of pages, the features and the content. Send me a description of what you need and I'll send a clear quote before any work starts, with no hidden costs.",
++      },
++      {
++        question: "Can you review my current website for free?",
++        answer:
++          "Yes. Send me your website link and I'll tell you the first three things I would review: how clearly your services are presented, the mobile experience, and how easy it is for customers to contact you.",
++      },
++      {
++        question: "Do you handle both design and development?",
++        answer:
++          "Yes. I handle the full project, from deciding the look and feel of your website to building and launching it. If you already have a design or a specific vision, I can work from that too. You'll see progress along the way and can give feedback and request revisions before launch.",
++      },
++      {
++        question: "Can you improve or update an existing website?",
++        answer:
++          "Yes. If you have an existing website that needs updates, better performance, or new features, I can take a look and tell you what's possible. I'm comfortable working with sites built on WordPress as well as custom React and Next.js projects, including ones built by someone else.",
++      },
++      {
++        question: "Do you work with Saudi clients remotely?",
++        answer:
++          "Yes, absolutely. I work with clients in Saudi Arabia fully remotely. Communication is handled via WhatsApp, email, or video calls, whichever is most convenient for you, and I'm comfortable working in both Arabic and English. Project files and updates are shared digitally throughout the process.",
++      },
++      {
++        question:
++          "Who owns the website, and do you help with hosting and domains?",
++        answer:
++          "You do. Once the project is complete and paid for, the website and its content belong to you. I can also help you choose and set up a domain and hosting, so you don't have to figure out the technical side on your own.",
++      },
++      {
++        question: "Do you provide support after launch?",
++        answer:
++          "Yes. After launch I'm available for follow-up support, content updates, bug fixes, and improvements. We can agree on a support arrangement that makes sense for your business.",
++      },
++      {
++        question: "How do we start a project?",
++        answer:
++          "Simple: send me a message using the contact form below, or reach out on WhatsApp. Tell me a little about your business and what you need, and I'll reply within 24 hours to discuss the details and next steps. You'll work directly with me, with no middlemen.",
++      },
++    ],
++  },
++
++  finalCta: {
++    label: "Have a project in mind?",
++    title1: "Let's build it",
++    title2: "for your business.",
++    desc: "Send me your website or your company's services, and I'll tell you the first three things I would review.",
++    start: "Start a Project",
++    whatsapp: "Chat on WhatsApp",
++  },
++
++  contact: {
++    label: "Contact",
++    title1: "Send Me Your Website",
++    title2: "Or Your Services.",
++    sub: "I'll reply with the first three things I would review or structure",
++    infoTitle: "Get in Touch",
++    infoText:
++      "Whether you have a project ready to start or just want to understand what's possible — I'd love to hear about your business and what you need.",
++    email: "Email",
++    whatsapp: "WhatsApp",
++    location: "Location",
++    locationValue: "Cairo, Egypt · Remote available worldwide",
++    chat: "Chat on WhatsApp →",
++    form: {
++      name: "Name",
++      namePh: "Your full name",
++      email: "Email",
++      emailPh: "your@email.com",
++      whatsapp: "WhatsApp Number",
++      whatsappPh: "+966 5X XXX XXXX or +20 1XX XXXX XXX",
++      type: "Project Type",
++      typePh: "Select your project type",
++      options: {
++        "Business Website": "Business Website",
++        "E-Commerce": "E-Commerce",
++        "Landing Page": "Landing Page",
++        "Dashboard / Business System": "Dashboard / Business System",
++        "WordPress Website": "WordPress Website",
++        "Website Redesign": "Website Redesign",
++        "Website Improvement": "Website Improvement / Support",
++        Other: "Other",
++      } as Record<string, string>,
++      message: "Project Description",
++      messagePh:
++        "Your business, what you need, and your current website link (if you have one)...",
++      send: "Send Message",
++    },
++    errors: {
++      name: "Please enter your name (at least 2 characters).",
++      email: "Please enter a valid email address.",
++      projectType: "Please select a project type.",
++      message: "Please describe your project (at least 10 characters).",
++    },
++    toastOk: "Message sent! I'll get back to you soon. 🚀",
++    toastFail:
++      "Failed to send message. Please try WhatsApp or email me directly.",
++  },
++
++  footer: {
++    tagline: "Web Development · Egypt & Saudi Arabia",
++    email: "Email",
++    copy: "© 2026 Mazen Mostafa Sayed",
++  },
++
++  common: {
++    whatsappAria: "Chat on WhatsApp",
++    /** animated arrow used inside buttons */
++    arrow: "→",
++  },
++};
++
++export type Dict = typeof en;
++
++/* ------------------------------------------------------------------ */
++/*  Arabic                                                             */
++/* ------------------------------------------------------------------ */
++const ar: Dict = {
++  nav: {
++    services: "الخدمات",
++    caseStudy: "دراسة حالة",
++    projects: "الأعمال",
++    about: "من أنا",
++    contact: "تواصل معي",
++    cta: "ابدأ مشروعك ←",
++    switchLabel: "English",
++    switchAria: "Switch to English",
++    menu: "القائمة",
++  },
++
++  hero: {
++    tag: "متاح لمشاريع جديدة",
++    name1: "مازن",
++    name2: "مصطفى",
++    phrases: [
++      "مواقع الشركات والأعمال",
++      "مواقع الشركات الصناعية والمقاولات",
++      "إعادة تصميم المواقع",
++      "مواقع ووردبريس",
++      "مواقع Next.js",
++    ],
++    descBefore: "أبني مواقع تجعل الشركات ",
++    descStrong: "أوضح في عرض خدماتها، وأدعى للثقة، وأسهل في التواصل معها",
++    descAfter:
++      " عبر الإنترنت. مواقع للشركات والمقاولات والقطاع الصناعي في السعودية ومصر — واضحة وسريعة ومتوافقة مع طبيعة نشاطك.",
++    ctaCaseStudy: "شاهد دراسة حالة مجموعة الفرج",
++    ctaReview: "احصل على مراجعة مجانية لموقعك",
++    whatsapp: "واتساب",
++    waReview: "مرحباً مازن، أود الحصول على مراجعة سريعة لموقع شركتي: ",
++    badges: [
++      "🌍 مصر والسعودية",
++      "🏢 مواقع الشركات",
++      "🏗️ الصناعة والمقاولات",
++      "⚡ ووردبريس و Next.js",
++    ],
++    scroll: "مرّر للأسفل",
++  },
++
++  trust: {
++    projects: "مشروع تم تسليمه",
++    years: "سنوات خبرة",
++    markets: "مصر والسعودية",
++    focus: "مواقع الشركات",
++    focusLabel: "مقاولات · صناعة · معارض",
++  },
++
++  caseStudy: {
++    label: "دراسة حالة",
++    title1: "مجموعة الفرج",
++    title2: "3 مواقع لمجموعة سعودية.",
++    sub: "مقاولات · أعمال كهروميكانيكية (MEP) · صناعة — المملكة العربية السعودية",
++    challengeLabel: "التحدي",
++    challenge:
++      "مجموعة سعودية تعمل في المقاولات والهندسة والتصنيع والأعمال الكهروميكانيكية، وكانت تحتاج إلى حضور رقمي واضح ومهني لكل شركة من شركاتها، يشرح خدماتها وقدراتها بسرعة.",
++    didLabel: "ما قمت به",
++    did: "تولّيت كل موقع من البداية إلى النهاية: فهم النشاط، وتنظيم الخدمات والمحتوى، وتصميم الواجهة وتجربة المستخدم، والتطوير، والتجاوب مع جميع الشاشات، وتحسين الأداء، وأساسيات السيو، والنشر.",
++    improvementsLabel: "أبرز التحسينات",
++    improvements: [
++      "تنظيم الخدمات والقطاعات في هيكل واضح",
++      "عرض أقوى للخدمات والمشاريع",
++      "تجربة متجاوبة ومناسبة للجوال",
++      "تحسين الأداء وسرعة التحميل",
++      "أساسيات تحسين محركات البحث (SEO)",
++    ],
++    resultLabel: "النتيجة",
++    result:
++      "تم تسليم ثلاثة مواقع للمجموعة — Al Faraj Group وAAFCE وEastern Petra. ويجري حالياً العمل على موقع رابع (Performance Oasis).",
++    sites: {
++      aafce: "مقاولات وأعمال كهروميكانيكية",
++      petra: "موقع الشركة",
++      group: "الموقع الرسمي للمجموعة",
++    },
++    liveSite: "زيارة الموقع ←",
++    ctaText:
++      "هل لديك شركة بخدمات أو مشاريع كثيرة؟ أرسل لي موقعك وسأخبرك كيف سأنظّمه.",
++    ctaButton: "احصل على هيكل مشابه ←",
++    waStructure: "مرحباً مازن، أريد هيكلاً مشابهاً لموقع شركتي. رابط موقعي: ",
++  },
++
++  services: {
++    label: "01 — الخدمات",
++    title1: "ما يمكنني بناؤه",
++    title2: "لشركتك",
++    sub: "مواقع تعرض شركتك بوضوح — تُبنى وتُختبر وتُسلَّم من أول خطوة حتى الإطلاق",
++    core: "خدمة أساسية",
++    also: "متاح أيضاً",
++    items: [
++      {
++        icon: "🏢",
++        title: "مواقع الشركات",
++        desc: "مواقع احترافية تشرح خدماتك ومنتجاتك ومشاريعك بوضوح، ليفهم العملاء شركتك ويتواصلوا معك بثقة. نظيفة وسريعة ومناسبة للجوال.",
++        core: true,
++      },
++      {
++        icon: "🔄",
++        title: "إعادة تصميم المواقع وتحسين الأداء",
++        desc: "موقعك يبدو قديماً أو غير واضح؟ أُعيد هيكلة المحتوى، وأحسّن تجربة الجوال والسرعة، وأجعل الموقع يعكس الحجم الحقيقي لشركتك. يشمل التحديثات والصيانة والتحسين المستمر.",
++        core: true,
++      },
++      {
++        icon: "🌐",
++        title: "مواقع ووردبريس",
++        desc: "مواقع ووردبريس احترافية وسهلة الإدارة — ليتمكن فريقك من تحديث المحتوى دون الحاجة إلى مطوّر في كل مرة.",
++        core: true,
++      },
++      {
++        icon: "🎯",
++        title: "صفحات الهبوط",
++        desc: "صفحات هبوط للمنتجات والخدمات والحملات الإعلانية — مصممة لتحويل الزوار إلى استفسارات.",
++        core: false,
++      },
++      {
++        icon: "🛒",
++        title: "المتاجر الإلكترونية",
++        desc: "متاجر إلكترونية بإدارة للمنتجات وسلة مشتريات ودفع وتجربة شراء سلسة للعملاء.",
++        core: false,
++      },
++      {
++        icon: "📊",
++        title: "لوحات التحكم وأنظمة الأعمال",
++        desc: "لوحات تحكم ولوحات إدارة وأدوات داخلية مخصصة لتبسيط عمليات شركتك.",
++        core: false,
++      },
++    ],
++  },
++
++  projects: {
++    label: "02 — الأعمال",
++    title1: "أعمال",
++    title2: "مختارة.",
++    sub: "أعمال العملاء أولاً — مواقع شركات سعودية وصناعية ومعارض ومشاريع عملاء مستمرة — يليها مشاريع شخصية ونماذج تجريبية",
++    filters: {
++      all: "الكل",
++      saudi: "🇸🇦 السعودية",
++      egypt: "🇪🇬 مصر",
++      ecommerce: "المتاجر الإلكترونية",
++      website: "المواقع",
++      dashboard: "لوحات التحكم",
++      landing: "صفحات الهبوط",
++    },
++    loadMore: "عرض المزيد من الأعمال",
++    loadMoreCount: (n: number) =>
++      n === 1
++        ? "عرض عمل آخر"
++        : n === 2
++        ? "عرض عملين آخرين"
++        : n <= 10
++        ? `عرض ${n} أعمال أخرى`
++        : `عرض ${n} عملاً آخر`,
++    viewAllNote:
++      "تريد شيئاً مشابهاً لشركتك؟ أرسل لي موقعك أو خدماتك وسأخبرك بما سأبدأ بتنظيمه أولاً.",
++    viewAllButton: "ناقش مشروعك ←",
++    liveSite: "زيارة الموقع ←",
++    liveDemo: "تجربة مباشرة ←",
++    github: "GitHub",
++    githubArrow: "GitHub ←",
++    demoSoon: "🚧 رابط التجربة قريباً",
++  },
++  projectsText: {
++    "01": {
++      countryBadge: "🇸🇦 السعودية",
++      typeBadge: "موقع شركة",
++      roleBadge: "دوري: من الهيكلة حتى الإطلاق",
++      title: ["AAFCE", "للمقاولات"],
++      desc: "الموقع الرسمي لمؤسسة عبدالله عبدالمجيد الفرج للمقاولات، شركة مقاولات سعودية متخصصة في الأعمال الإنشائية والكهروميكانيكية (MEP)، وتخدم قطاعات الصناعة والطاقة والبنية التحتية والرعاية الصحية والتجارة.",
++      features: [
++        "🏗️ موقع رسمي لشركة مقاولات",
++        "⚙️ عرض الخدمات الهندسية والكهروميكانيكية",
++        "🏢 عرض القطاعات التي تخدمها الشركة",
++        "🇸🇦 مصمم للسوق السعودي",
++      ],
++    },
++    "02": {
++      typeBadge: "موقع عقاري",
++      roleBadge: "دوري: التصميم والتطوير بالكامل · مشروع شخصي",
++      title: ["MERIDIAN", "منصة عقارية"],
++      desc: "موقع عقاري فاخر بتجربة بصرية سينمائية — عرض غامر للعقارات، وتفاعلات مرتبطة بالتمرير، وتصميم راقٍ يضع العلامة التجارية في صدارة سوقها.",
++      features: [
++        "🏛️ نظام تصميم راقٍ بأسلوب تحريري",
++        "🖱️ عرض تفاعلي للعقارات ومعرض صور",
++        "✨ حركات سلسة وانتقالات سينمائية",
++        "📱 متجاوب بالكامل مع جميع الأجهزة",
++      ],
++    },
++    "03": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "نظام أعمال",
++      roleBadge: "دوري: تطوير متكامل (Full Stack) · مشروع شخصي",
++      title: ["نظام إدارة", "العيادات"],
++      desc: "نظام متكامل لإدارة العيادات بلوحات تحكم منفصلة للأطباء والموظفين، وإدارة لحظية لطابور المرضى، وحجز المواعيد، والتحليلات — صُمّم ليحلّ محل العمل اليدوي بنظام رقمي موثوق.",
++      features: [
++        "👨‍⚕️ لوحات تحكم منفصلة للأطباء والموظفين",
++        "📋 إدارة لحظية للطابور والمواعيد",
++        "🔐 تسجيل دخول آمن بصلاحيات حسب الدور",
++        "📊 لوحة تحليلات مع بحث وفلاتر",
++      ],
++    },
++    "04": {
++      countryBadge: "🇸🇦 السعودية",
++      typeBadge: "موقع معرض",
++      roleBadge: "دوري: بناء من الصفر · عبر Anzemah",
++      title: ["Paper Middle East", "معرض"],
++      desc: "الموقع الرسمي لمعرض Paper Middle East، يعرض الفعالية والعارضين ومعلومات القطاع وتجربة الزوار لقطاع الورق والصناعات المرتبطة به.",
++      features: [
++        "🏢 موقع رسمي للمعرض",
++        "🌍 عرض القطاع والعارضين",
++        "📋 معلومات الفعالية والزوار",
++        "📱 متجاوب مع جميع الأجهزة",
++      ],
++    },
++    "05": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "متجر إلكتروني",
++      roleBadge: "دوري: تطوير كامل · مشروع شخصي",
++      title: ["NexCart", "متجر إلكتروني"],
++      desc: "منصة تجارة إلكترونية متكاملة بكتالوج منتجات وسلة مشتريات وقائمة أمنيات ودفع عبر Stripe ونظام مستخدمين — لمنح الشركات متجراً إلكترونياً جاهزاً للتشغيل بتجربة شراء سلسة.",
++      features: [
++        "🛒 سلة مشتريات وقائمة أمنيات متكاملة",
++        "💳 تكامل مع بوابة دفع Stripe",
++        "🔐 تسجيل المستخدمين وإدارة الحسابات",
++        "📱 تصميم يبدأ من الجوال (Mobile-first)",
++      ],
++    },
++    "06": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "موقع معرض",
++      roleBadge: "دوري: تحديثات وتحسينات",
++      title: ["Print2Pack", "معرض"],
++      desc: "الموقع الرسمي لمعرض Print2Pack، يعرض الفعالية والعارضين ومعلومات القطاع وتجربة الزوار لصناعة الطباعة والتغليف.",
++      features: [
++        "🏢 موقع رسمي للمعرض",
++        "🌍 عرض القطاع والعارضين",
++        "📋 معلومات الفعالية والزوار",
++        "📱 متجاوب مع جميع الأجهزة",
++      ],
++    },
++    "07": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "موقع شركة",
++      roleBadge: "دوري: تحديثات مستمرة · عبر Anzemah",
++      desc: "الموقع الرسمي لمعرض دولي للنسيج والملابس الجاهزة — عملت عليه عبر Anzemah. يمثّل الواجهة الرقمية الأساسية للمعرض، ويضم عرضاً للعارضين ومعلومات الفعالية ونظام تسجيل.",
++      features: [
++        "🏢 حضور رقمي رسمي للمعرض",
++        "📋 عرض العارضين والتسجيل",
++        "📱 متجاوب بالكامل مع جميع الأجهزة",
++        "🌍 عميل دولي — سوق المغرب وأفريقيا",
++      ],
++    },
++    "08": {
++      countryBadge: "🇸🇦 السعودية",
++      typeBadge: "موقع شركة",
++      roleBadge: "دوري: من الهيكلة حتى الإطلاق",
++      desc: "الموقع الرسمي لمجموعة الفرج، مجموعة أعمال سعودية تعمل في المقاولات والهندسة والتصنيع وحلول الأعمال الكهروميكانيكية المتكاملة.",
++      features: [
++        "🏢 حضور مؤسسي لعدة شركات",
++        "⚙️ الخدمات الهندسية والمقاولات",
++        "🏗️ عرض محفظة الشركات",
++        "🇸🇦 موقع موجّه لقطاع الأعمال السعودي",
++      ],
++    },
++    "09": {
++      typeBadge: "متجر إلكتروني",
++      roleBadge: "دوري: تطوير كامل · مشروع شخصي",
++      title: ["Lampa", "متجر إلكتروني"],
++      desc: "منصة تجارة إلكترونية مستوحاة من أمازون بكتالوج منتجات كامل وسلة مشتريات وخطوات دفع وروبوت دردشة بالذكاء الاصطناعي لدعم العملاء وواجهة تبدأ من الجوال — لتقديم تجربة تسوّق متكاملة.",
++      features: [
++        "🛍️ كتالوج منتجات وسلة متكاملة",
++        "🤖 روبوت دردشة ذكي للرد على العملاء",
++        "📱 يبدأ من الجوال ومتجاوب بالكامل",
++        "⚡ تحميل سريع ودفع سلس",
++      ],
++    },
++    "10": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "موقع معرض",
++      roleBadge: "دوري: تحديثات مستمرة · عبر Anzemah",
++      title: ["AFROPLAST", "معرض"],
++      desc: "المنصة الرقمية الرسمية لمعرض AFROPLAST، أحد أبرز المعارض المتخصصة في تقنيات البلاستيك والمطاط والمنسوجات غير المنسوجة في مصر ومنطقة الشرق الأوسط وشمال أفريقيا. يعرض الموقع الفعالية والعارضين ومعلومات الزوار وتجربة التسجيل.",
++      features: [
++        "🏢 موقع رسمي للمعرض",
++        "🌍 عرض العارضين والقطاع",
++        "📋 تجربة تسجيل الزوار",
++        "📱 متجاوب مع جميع الأجهزة",
++      ],
++    },
++    "11": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "منصة تعليمية",
++      roleBadge: "دوري: تطوير كامل",
++      title: ["NeuroTech", "منصة الذكاء الاصطناعي والبيانات"],
++      desc: "منصة تعليمية عربية متخصصة في الذكاء الاصطناعي وعلوم البيانات وتحليل البيانات. تجمع بين مسارات تعلّم منظمة ومشاريع عملية وإرشاد مهني وميزات موجّهة للتوظيف عبر نظام EliteBridge.",
++      features: [
++        "🤖 منصة تعلّم للذكاء الاصطناعي والبيانات",
++        "📚 مسارات تعليمية منظمة",
++        "💻 مشاريع ودورات عملية",
++        "🚀 نظام EliteBridge للتوظيف والتطوير المهني",
++      ],
++    },
++    "12": {
++      countryBadge: "🇨🇭 سويسرا",
++      typeBadge: "موقع تعليمي",
++      roleBadge: "دوري: تحديثات مستمرة · عبر Anzemah",
++      desc: "موقع احترافي للمدرسة السويسرية للإدارة (Swiss School of Management)، مدرسة أعمال دولية تقدّم برامج BBA وMBA وEMBA وDBA في عدة مواقع حول العالم.",
++      features: [
++        "🎓 عرض البرامج الأكاديمية",
++        "🌍 شبكة حرم جامعي دولية",
++        "📚 معلومات البرامج والقبول",
++        "📱 موقع تعليمي متجاوب",
++      ],
++    },
++    "13": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "صفحة هبوط",
++      roleBadge: "دوري: تطوير كامل · نموذج تجريبي",
++      title: ["صفحة هبوط", "لمقهى"],
++      desc: "صفحة هبوط عصرية لمقهى، تعرض هوية العلامة التجارية والقائمة والخدمات وتجربة العملاء بواجهة متجاوبة وجذابة.",
++      features: [
++        "☕ عرض عصري لهوية المقهى",
++        "📋 عرض القائمة والخدمات",
++        "📱 تصميم متجاوب بالكامل",
++        "✨ تجربة مستخدم تفاعلية وجذابة",
++      ],
++    },
++    "14": {
++      countryBadge: "🇪🇬 مصر",
++      typeBadge: "صفحة هبوط",
++      roleBadge: "دوري: تطوير كامل · نموذج تجريبي",
++      title: ["صفحة هبوط", "لعيادة أسنان"],
++      desc: "صفحة هبوط احترافية لعيادة أسنان — تشمل حجز المواعيد وملفات الأطباء وقائمة الخدمات وآراء المرضى وتصميماً متجاوباً محسّناً لتحويل زوار الموقع إلى مرضى.",
++      features: [
++        "📅 نموذج حجز مواعيد أونلاين",
++        "👨‍⚕️ ملفات الأطباء وتخصصاتهم",
++        "⭐ قسم آراء المرضى",
++        "📱 تصميم يبدأ من الجوال",
++      ],
++    },
++    "15": {
++      countryBadge: "🇸🇦 السعودية",
++      typeBadge: "موقع شركة",
++      roleBadge: "دوري: من الهيكلة حتى الإطلاق",
++      desc: "الحضور الرقمي لشركة Eastern Petra، إحدى شركات محفظة مجموعة الفرج السعودية.",
++      features: [
++        "🏢 موقع رسمي للشركة",
++        "🇸🇦 حضور تجاري سعودي",
++        "📱 تجربة متجاوبة",
++        "🔗 مرتبط بمنظومة مجموعة الفرج",
++      ],
++    },
++  },
++
++  testimonials: {
++    label: "03 — آراء العملاء",
++    title1: "ماذا يقول",
++    title2: "عملائي عن التعامل معي",
++    sub: "آراء من الشركات التي بنيت لها مواقعها.",
++    visit: "زيارة الموقع ←",
++    sample: "نموذج — استبدله برأي حقيقي",
++  },
++
++  why: {
++    label: "لماذا تعمل معي",
++    title1: "ما الذي ستحصل عليه",
++    title2: "عند العمل معي",
++    items: [
++      {
++        icon: "🏢",
++        title: "خبرة مع عملاء حقيقيين",
++        desc: "خبرة في تسليم مواقع وأنظمة حقيقية لشركات فعلية — وليس مشاريع شخصية أو أكاديمية فقط. مواعيد تسليم حقيقية وملاحظات عملاء حقيقية.",
++      },
++      {
++        icon: "🌍",
++        title: "خبرة في السوقين المصري والسعودي",
++        desc: "عملت مع مجموعة سعودية في المقاولات والصناعة ومع شركات في مصر — أفهم السوق والتوقعات وكيف أتواصل بفعالية مع الشركات المحلية.",
++      },
++      {
++        icon: "🎯",
++        title: "نهج يبدأ من هدف عملك",
++        desc: "أركّز على ما يجب أن يحققه الموقع لشركتك — وليس على شكله التقني فقط. كل قرار أتخذه يخدم أهداف عملك.",
++      },
++      {
++        icon: "🚀",
++        title: "تسليم متكامل",
++        desc: "من أول محادثة مروراً بالتخطيط والتطوير وحتى الإطلاق — أتولّى العملية كاملة، فلا تحتاج إلى التنسيق بين عدة أشخاص.",
++      },
++      {
++        icon: "💬",
++        title: "تواصل مباشر",
++        desc: "تتواصل مباشرة مع الشخص الذي ينفّذ مشروعك — بلا مديري حسابات ولا وسطاء. قرارات أسرع وملاحظات أوضح ونتائج أفضل.",
++      },
++      {
++        icon: "✅",
++        title: "تسليم جاهز للتشغيل",
++        desc: "مواقع وأنظمة مبنية لتُستخدم في بيئات عمل حقيقية — وليست نماذج أولية أو تجارب. سريعة وآمنة ومختبرة وجاهزة لعملائك الفعليين.",
++      },
++    ],
++  },
++
++  process: {
++    label: "طريقة العمل",
++    title1: "عملية واضحة",
++    title2: "من البداية حتى الإطلاق",
++    sub: "بسيطة وشفافة وتركّز على إنجاز مشروعك بالشكل الصحيح",
++    steps: [
++      {
++        title: "الاستكشاف",
++        desc: "نبدأ بفهم نشاطك وأهدافك وجمهورك وما تحتاجه بالضبط من المشروع. بلا افتراضات — متطلبات واضحة فقط.",
++      },
++      {
++        title: "العرض والجدول الزمني",
++        desc: "أحدد نطاق العمل وأقدّم تقديراً واضحاً للتكلفة وجدولاً زمنياً واقعياً للتسليم — لتعرف بالضبط ما المتوقع ومتى.",
++      },
++      {
++        title: "التصميم والتطوير",
++        desc: "أبني موقعك أو نظامك وأشاركك التقدم طوال فترة المشروع — فتبقى على اطلاع دائم ويمكنك إبداء ملاحظاتك أولاً بأول.",
++      },
++      {
++        title: "المراجعة والتعديلات",
++        desc: "تراجع العمل وأنفّذ التعديلات المطلوبة. رضاك يهمني — ولا ننتقل إلى الإطلاق حتى تكون راضياً عن النتيجة.",
++      },
++      {
++        title: "الإطلاق والتسليم",
++        desc: "نطلق المشروع وأسلّمك كل ما تحتاجه — الملفات وبيانات الدخول وإرشادات إدارة موقعك أو نظامك مستقبلاً.",
++      },
++    ],
++  },
++
++  about: {
++    label: "من أنا",
++    title1: "أبني مواقع",
++    title2: "لشركات حقيقية.",
++    p1Before: "أنا ",
++    p1Name: "مازن مصطفى",
++    p1After:
++      "، مطوّر ويب مقيم في مصر. أساعد الشركات على تحويل خدماتها ومنتجاتها وخبراتها إلى مواقع واضحة واحترافية — خصوصاً شركات الصناعة والمقاولات — باستخدام ووردبريس وأطر حديثة مثل Next.js.",
++    p2: "أعمل حالياً مطوّر ويب في Anzemah، شركة تطوير مواقع تخدم عملاء في المنطقة، إلى جانب عملي الحر. بنيت مواقع شركات لمجموعة سعودية في المقاولات والصناعة (AAFCE وEastern Petra وAl Faraj Group)، وعملت على مواقع معارض وتعليم وأعمال لعملاء في مصر والسعودية وخارجهما.",
++    p3: "منهجي بسيط: أفهم النشاط أولاً، وأنظّم الخدمات والمحتوى بوضوح، وأبني بشكل صحيح، وأسلّم في الموعد. أركّز على النتائج — وليس على كتابة الكود فقط.",
++    badgeTitle: "Anzemah — تطوير مواقع",
++    badgeSub: "مطوّر ويب · وعمل حر أيضاً",
++  },
++
++  faq: {
++    label: "الأسئلة الشائعة",
++    title1: "الأسئلة ",
++    title2: "الشائعة",
++    sub: "كل ما تحتاج معرفته قبل أن نبدأ العمل معاً",
++    items: [
++      {
++        question: "ما أنواع الشركات التي تعمل معها؟",
++        answer:
++          "عملت مع مجموعة سعودية في المقاولات والصناعة، ومنظمي معارض، ومدرسة أعمال دولية، وشركات في مصر. أي شركة قائمة تحتاج إلى موقع واضح واحترافي فهي مناسبة للعمل معي.",
++      },
++      {
++        question: "كم يستغرق بناء الموقع؟",
++        answer:
++          "يعتمد على التعقيد. صفحة الهبوط البسيطة قد تجهز خلال 3–7 أيام. موقع الشركة يستغرق عادةً من 2 إلى 4 أسابيع. أما المتجر الإلكتروني أو نظام الأعمال فقد يستغرق من 4 إلى 8 أسابيع أو أكثر. ستحصل على جدول زمني واضح في العرض قبل أن نبدأ. كما يعتمد الوقت على سرعة وصول المحتوى والملاحظات مني إليك ومنك إليّ.",
++      },
++      {
++        question: "كم تكلفة الموقع؟",
++        answer:
++          "تعتمد التكلفة على عدد الصفحات والمزايا والمحتوى. أرسل لي وصفاً لما تحتاجه وسأرسل لك عرض سعر واضحاً قبل بدء أي عمل، دون أي تكاليف مخفية.",
++      },
++      {
++        question: "هل يمكنك مراجعة موقعي الحالي مجاناً؟",
++        answer:
++          "نعم. أرسل لي رابط موقعك وسأخبرك بأول ثلاثة أشياء سأراجعها: مدى وضوح عرض خدماتك، وتجربة الجوال، وسهولة تواصل العملاء معك.",
++      },
++      {
++        question: "هل تتولى التصميم والتطوير معاً؟",
++        answer:
++          "نعم. أتولى المشروع كاملاً، من تحديد الشكل والانطباع العام لموقعك إلى بنائه وإطلاقه. وإذا كان لديك تصميم جاهز أو رؤية محددة فيمكنني العمل عليها أيضاً. ستشاهد التقدم أثناء العمل ويمكنك إبداء ملاحظاتك وطلب تعديلات قبل الإطلاق.",
++      },
++      {
++        question: "هل يمكنك تحسين أو تحديث موقع قائم؟",
++        answer:
++          "نعم. إذا كان لديك موقع يحتاج إلى تحديثات أو أداء أفضل أو مزايا جديدة، فيمكنني فحصه وإخبارك بما هو ممكن. أتعامل بارتياح مع المواقع المبنية على ووردبريس ومع مشاريع React وNext.js المخصصة، بما فيها تلك التي بناها شخص آخر.",
++      },
++      {
++        question: "هل تعمل مع عملاء في السعودية عن بُعد؟",
++        answer:
++          "نعم بالتأكيد. أعمل مع عملاء في السعودية عن بُعد بالكامل. يتم التواصل عبر واتساب أو البريد الإلكتروني أو مكالمات الفيديو، حسب ما يناسبك، وأعمل بارتياح بالعربية والإنجليزية. وتُشارك ملفات المشروع والتحديثات رقمياً طوال فترة العمل.",
++      },
++      {
++        question: "من يملك الموقع، وهل تساعد في الاستضافة والدومين؟",
++        answer:
++          "أنت تملكه. بمجرد اكتمال المشروع وسداد مستحقاته، يصبح الموقع ومحتواه ملكاً لك. وأساعدك أيضاً في اختيار الدومين والاستضافة وإعدادهما، فلا تحتاج إلى التعامل مع الجانب التقني بنفسك.",
++      },
++      {
++        question: "هل تقدّم دعماً بعد الإطلاق؟",
++        answer:
++          "نعم. بعد الإطلاق أكون متاحاً للمتابعة وتحديث المحتوى وإصلاح الأخطاء والتحسينات. ويمكننا الاتفاق على ترتيب للدعم يناسب شركتك.",
++      },
++      {
++        question: "كيف نبدأ مشروعاً؟",
++        answer:
++          "ببساطة: أرسل لي رسالة عبر نموذج التواصل أدناه أو على واتساب. أخبرني قليلاً عن شركتك وما تحتاجه، وسأرد عليك خلال 24 ساعة لنناقش التفاصيل والخطوات التالية. ستتعامل معي مباشرة دون وسطاء.",
++      },
++    ],
++  },
++
++  finalCta: {
++    label: "هل لديك مشروع في بالك؟",
++    title1: "لنبنِه معاً",
++    title2: "من أجل شركتك.",
++    desc: "أرسل لي موقعك أو خدمات شركتك، وسأخبرك بأول ثلاثة أشياء سأراجعها.",
++    start: "ابدأ مشروعك",
++    whatsapp: "تحدث معي على واتساب",
++  },
++
++  contact: {
++    label: "تواصل معي",
++    title1: "أرسل لي موقعك",
++    title2: "أو خدماتك.",
++    sub: "سأرد عليك بأول ثلاثة أشياء سأراجعها أو أنظّمها",
++    infoTitle: "تواصل معي",
++    infoText:
++      "سواء كان لديك مشروع جاهز للبدء أو تريد فقط معرفة الممكن — يسعدني أن أسمع عن شركتك وما تحتاجه.",
++    email: "البريد الإلكتروني",
++    whatsapp: "واتساب",
++    location: "الموقع",
++    locationValue: "القاهرة، مصر · متاح للعمل عن بُعد حول العالم",
++    chat: "تحدث معي على واتساب ←",
++    form: {
++      name: "الاسم",
++      namePh: "اسمك الكامل",
++      email: "البريد الإلكتروني",
++      emailPh: "your@email.com",
++      whatsapp: "رقم واتساب",
++      whatsappPh: "+966 5X XXX XXXX أو +20 1XX XXXX XXX",
++      type: "نوع المشروع",
++      typePh: "اختر نوع مشروعك",
++      options: {
++        "Business Website": "موقع شركة",
++        "E-Commerce": "متجر إلكتروني",
++        "Landing Page": "صفحة هبوط",
++        "Dashboard / Business System": "لوحة تحكم / نظام أعمال",
++        "WordPress Website": "موقع ووردبريس",
++        "Website Redesign": "إعادة تصميم موقع",
++        "Website Improvement": "تحسين موقع / دعم فني",
++        Other: "أخرى",
++      },
++      message: "وصف المشروع",
++      messagePh:
++        "نشاط شركتك، وما تحتاجه، ورابط موقعك الحالي (إن وجد)...",
++      send: "إرسال الرسالة",
++    },
++    errors: {
++      name: "من فضلك أدخل اسمك (حرفان على الأقل).",
++      email: "من فضلك أدخل بريداً إلكترونياً صحيحاً.",
++      projectType: "من فضلك اختر نوع المشروع.",
++      message: "من فضلك صف مشروعك (10 أحرف على الأقل).",
++    },
++    toastOk: "تم إرسال رسالتك! سأرد عليك قريباً. 🚀",
++    toastFail:
++      "تعذّر إرسال الرسالة. من فضلك تواصل معي عبر واتساب أو البريد الإلكتروني مباشرة.",
++  },
++
++  footer: {
++    tagline: "تطوير مواقع · مصر والسعودية",
++    email: "البريد",
++    copy: "© 2026 مازن مصطفى سيد",
++  },
++
++  common: {
++    whatsappAria: "تحدث معي على واتساب",
++    arrow: "←",
++  },
++};
++
++export const translations: Record<Lang, Dict> = { en, ar };
+diff --git a/src/app/layout.tsx b/src/app/layout.tsx
+index ce208c5..802c860 100644
+--- a/src/app/layout.tsx
++++ b/src/app/layout.tsx
+@@ -2,6 +2,7 @@ import type { Metadata } from "next";
+ import "./globals.css";
+ import { GoogleAnalytics } from "@next/third-parties/google";
+ import AnalyticsProvider from "./components/analytics/AnalyticsProvider";
++import { LanguageProvider } from "./i18n/LanguageProvider";
+ 
+ // Change this one line if you move to a custom domain
+ const SITE_URL = "https://mazen-studio.vercel.app";
+@@ -111,7 +112,7 @@ export default function RootLayout({
+   children: React.ReactNode;
+ }>) {
+   return (
+-    <html lang="en">
++    <html lang="en" suppressHydrationWarning>
+       <head>
+         {/* Google Search Console Verification */}
+         <meta
+@@ -127,10 +128,17 @@ export default function RootLayout({
+           crossOrigin="anonymous"
+         />
+         <link
+-          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&display=swap"
++          href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Outfit:wght@300;400;500;600;700;800&family=Cairo:wght@400;500;600;700;800&display=swap"
+           rel="stylesheet"
+         />
+ 
++        {/* Apply the saved language (lang/dir) before first paint to avoid an LTR→RTL flash */}
++        <script
++          dangerouslySetInnerHTML={{
++            __html: `(function(){try{var p=new URLSearchParams(location.search).get("lang");var l=(p==="ar"||p==="en")?p:localStorage.getItem("lang");if(l==="ar"){var d=document.documentElement;d.lang="ar";d.dir="rtl";}}catch(e){}})();`,
++          }}
++        />
++
+         {/* Structured Data - Person */}
+         <script
+           type="application/ld+json"
+@@ -183,7 +191,9 @@ export default function RootLayout({
+       </head>
+ 
+       <body className="dark">
+-        <AnalyticsProvider>{children}</AnalyticsProvider>
++        <LanguageProvider>
++          <AnalyticsProvider>{children}</AnalyticsProvider>
++        </LanguageProvider>
+       </body>
+ 
+       {/* Google Analytics 4 */}
+diff --git a/src/app/page.tsx b/src/app/page.tsx
+index a819edc..8d3aa30 100644
+--- a/src/app/page.tsx
++++ b/src/app/page.tsx
+@@ -4,6 +4,7 @@ import TrustBar from "./components/TrustBar";
+ import CaseStudy from "./components/CaseStudy";
+ import Services from "./components/Services";
+ import Projects from "./components/Projects";
++import Testimonials from "./components/Testimonials";
+ import WhySection from "./components/WhySection";
+ import ProcessSection from "./components/ProcessSection";
+ import About from "./components/About";
+@@ -23,6 +24,7 @@ export default function Page() {
+       <CaseStudy />
+       <Services />
+       <Projects />
++      <Testimonials />
+       <WhySection />
+       <ProcessSection />
+       <About />
