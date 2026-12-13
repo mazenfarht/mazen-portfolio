@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import type { Project, ProjectStatus } from "@/types/project";
+import ProjectForm from "./ProjectForm";
 import base from "../analytics/analytics.module.css";
 import styles from "./projects.module.css";
 
@@ -29,6 +30,7 @@ export default function AdminProjectsPage() {
   const [filter, setFilter] = useState<"all" | ProjectStatus>("all");
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
+  const [editing, setEditing] = useState<Project | "new" | null>(null);
 
   const fail = useCallback((err: unknown) => {
     if ((err as { status?: number }).status === 401) setAuth("out");
@@ -116,6 +118,20 @@ export default function AdminProjectsPage() {
     );
   }
 
+  if (editing) {
+    return (
+      <ProjectForm
+        project={editing === "new" ? null : editing}
+        nextOrder={Math.max(0, ...projects.map((p) => p.sort_order ?? 0)) + 1}
+        onClose={() => setEditing(null)}
+        onSaved={() => {
+          setEditing(null);
+          void run(async () => {});
+        }}
+      />
+    );
+  }
+
   const published = projects.filter((p) => p.status === "published").length;
   const query = search.trim().toLowerCase();
   const visible = projects.filter(
@@ -134,6 +150,7 @@ export default function AdminProjectsPage() {
           <p>Manage what appears on your portfolio</p>
         </div>
         <div className={base.headerActions}>
+          <button onClick={() => setEditing("new")} disabled={busy}>+ Add project</button>
           <button onClick={() => void run(async () => {})} disabled={busy}>↻ Refresh</button>
           <button className={base.secondaryButton} onClick={() =>
             void api("/api/admin/analytics/logout", { method: "POST" })
@@ -190,6 +207,7 @@ export default function AdminProjectsPage() {
               <option value="published">Published</option>
               <option value="draft">Draft</option>
             </select>
+            <button disabled={busy} onClick={() => setEditing(project)}>Edit</button>
             <button className={styles.delete} disabled={busy} onClick={() => remove(project)}>
               Delete
             </button>

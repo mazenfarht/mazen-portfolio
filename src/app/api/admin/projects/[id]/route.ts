@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAnalyticsAdmin } from "@/lib/analytics-admin";
+import { parseProject } from "@/lib/project-input";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
@@ -23,19 +24,14 @@ export async function PATCH(request: Request, context: RouteContext) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  if (
-    body.status !== undefined &&
-    !["draft", "published"].includes(String(body.status))
-  ) {
-    return NextResponse.json(
-      { error: "Invalid project status." },
-      { status: 400 }
-    );
+  const input = parseProject(body, true);
+  if ("error" in input) {
+    return NextResponse.json({ error: input.error }, { status: 400 });
   }
 
   const { data, error } = await supabaseAdmin
     .from("projects")
-    .update(body)
+    .update({ ...input.data, updated_at: new Date().toISOString() })
     .eq("id", id)
     .select()
     .single();

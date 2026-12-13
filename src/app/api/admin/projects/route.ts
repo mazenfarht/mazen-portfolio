@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { isAnalyticsAdmin } from "@/lib/analytics-admin";
+import { parseProject } from "@/lib/project-input";
 import { supabaseAdmin } from "@/lib/supabase-admin";
 
 export const runtime = "nodejs";
@@ -45,35 +46,14 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: "Invalid JSON body." }, { status: 400 });
   }
 
-  const requiredFields = ["title", "slug", "short_description"];
-
-  for (const field of requiredFields) {
-    if (typeof body[field] !== "string" || !body[field].trim()) {
-      return NextResponse.json(
-        { error: `${field} is required.` },
-        { status: 400 }
-      );
-    }
-  }
-
-  if (
-    body.status !== undefined &&
-    !["draft", "published"].includes(String(body.status))
-  ) {
-    return NextResponse.json(
-      { error: "Invalid project status." },
-      { status: 400 }
-    );
+  const input = parseProject(body, false);
+  if ("error" in input) {
+    return NextResponse.json({ error: input.error }, { status: 400 });
   }
 
   const { data, error } = await supabaseAdmin
     .from("projects")
-    .insert({
-      ...body,
-      title: String(body.title).trim(),
-      slug: String(body.slug).trim(),
-      short_description: String(body.short_description).trim(),
-    })
+    .insert(input.data)
     .select()
     .single();
 
