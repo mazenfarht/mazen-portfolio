@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { isAnalyticsAdmin } from "@/lib/analytics-admin";
 import { parseProject } from "@/lib/project-input";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -50,6 +51,7 @@ export async function PATCH(request: Request, context: RouteContext) {
     );
   }
 
+  revalidatePath("/");
   return NextResponse.json({ project: data });
 }
 
@@ -71,5 +73,6 @@ export async function DELETE(_request: Request, context: RouteContext) {
     );
   }
 
+  revalidatePath("/");
   return NextResponse.json({ success: true });
 }

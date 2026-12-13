@@ -3,7 +3,7 @@ const TEXT = [
   "description", "description_ar", "cover_image", "category", "market",
   "live_url", "github_url", "status", "country_badge", "country_badge_ar",
   "type_badge", "type_badge_ar", "role_badge", "role_badge_ar",
-  "image_alt", "image_label",
+  "image_alt", "image_label", "live_label",
 ];
 const LISTS = ["gallery", "technologies", "features", "features_ar"];
 const FLAGS = ["featured", "reverse_layout"];

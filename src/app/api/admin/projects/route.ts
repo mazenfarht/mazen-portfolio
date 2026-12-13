@@ -1,4 +1,5 @@
 import { NextResponse } from "next/server";
+import { revalidatePath } from "next/cache";
 import { isAnalyticsAdmin } from "@/lib/analytics-admin";
 import { parseProject } from "@/lib/project-input";
 import { supabaseAdmin } from "@/lib/supabase-admin";
@@ -71,5 +72,6 @@ export async function POST(request: Request) {
     );
   }
 
+  revalidatePath("/");
   return NextResponse.json({ project: data }, { status: 201 });
 }

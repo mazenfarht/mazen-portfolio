@@ -12,7 +12,7 @@ const EMPTY: ProjectInput = {
   category: "website", market: "egypt", features: [], features_ar: [], live_url: "",
   github_url: "", featured: false, reverse_layout: false, status: "draft", sort_order: 0,
   country_badge: "", country_badge_ar: "", type_badge: "", type_badge_ar: "",
-  role_badge: "", role_badge_ar: "", image_alt: "", image_label: "",
+  role_badge: "", role_badge_ar: "", image_alt: "", image_label: "", live_label: "liveSite",
 };
 
 type StringKey = {
@@ -101,7 +101,7 @@ export default function ProjectForm({ project, nextOrder, onClose, onSaved }: {
     </label>
   );
 
-  const choice = (key: "category" | "market" | "status", label: string, options: string[]) => (
+  const choice = (key: "category" | "market" | "status" | "live_label", label: string, options: string[]) => (
     <label>
       {label}
       <select value={form[key] ?? ""} onChange={(e) => set(key, e.target.value as never)}>
@@ -144,8 +144,9 @@ export default function ProjectForm({ project, nextOrder, onClose, onSaved }: {
         {list("features_ar", "Features (Arabic)", true)}
         {list("technologies", "Technologies")}
         {choice("category", "Category", ["website", "ecommerce", "dashboard", "landing"])}
-        {choice("market", "Market", ["egypt", "saudi", "other"])}
+        {choice("market", "Market", ["egypt", "saudi", "switzerland", "other"])}
         {choice("status", "Status", ["draft", "published"])}
+        {choice("live_label", "Live button", ["liveSite", "liveDemo", "demoSoon", "deploying"])}
         {text("country_badge", "Country badge (English)")}
         {text("country_badge_ar", "Country badge (Arabic)", { rtl: true })}
         {text("type_badge", "Type badge (English)")}

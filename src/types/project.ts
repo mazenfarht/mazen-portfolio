@@ -18,6 +18,7 @@ export type ProjectInput = Record<TextColumn, string | null> & {
   reverse_layout: boolean;
   status: ProjectStatus;
   sort_order: number;
+  live_label: string;
 };
 
 export type Project = ProjectInput & {

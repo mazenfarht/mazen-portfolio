@@ -14,8 +14,15 @@ import Contact from "./components/Contact";
 import Footer from "./components/Footer";
 import FloatingWhatsApp from "./components/FloatingWhatsApp";
 import RevealObserver from "./components/RevealObserver";
+import { getPublishedProjects } from "@/lib/projects-public";
 
-export default function Page() {
+// New projects appear without a deploy: the admin API revalidates "/" on save,
+// and this is the fallback for edits made directly in Supabase.
+export const revalidate = 60;
+
+export default async function Page() {
+  const projects = await getPublishedProjects();
+
   return (
     <>
       <Navbar />
@@ -23,7 +30,7 @@ export default function Page() {
       <TrustBar />
       <CaseStudy />
       <Services />
-      <Projects />
+      <Projects projects={projects} />
       <Testimonials />
       <WhySection />
       <ProcessSection />
